@@ -1,0 +1,364 @@
+{
+  "entities": {
+    "AuthorizedUser": {
+      "title": "Akun Pengguna Terdaftar (Allowlist Admin)",
+      "description": "Daftar akun Google terverifikasi yang diizinkan mengakses portal Lentera SIMATA, diindeks menggunakan hash SHA-256 dari alamat email huruf kecil dan dikelola oleh Administrator.",
+      "type": "object",
+      "properties": {
+        "emailHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Hash SHA-256 (hex huruf kecil) dari alamat email Google pengguna."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Alamat email Google terverifikasi dalam huruf kecil."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Nama lengkap pegawai ASN atau Administrator yang didaftarkan."
+        },
+        "unitKerja": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Unit kerja, OPD, atau instansi tempat pegawai bertugas."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Catatan administratif opsional (mis. NIP ringkas, angkatan, atau keterangan akses)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "user"],
+          "description": "Peran akses pengguna pada portal Lentera SIMATA."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "revoked"],
+          "description": "Status keaktifan izin akses portal."
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID Administrator yang mendaftarkan akun ini."
+        },
+        "addedByEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Email Administrator yang mendaftarkan akun ini."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pendaftaran akun (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir data akun (server timestamp)."
+        }
+      },
+      "required": [
+        "emailHash",
+        "email",
+        "fullName",
+        "unitKerja",
+        "notes",
+        "role",
+        "status",
+        "addedByUid",
+        "addedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "Profil Pengguna ASN Terdaftar",
+      "description": "Dokumen profil induk milik pengguna Google terautentikasi dan terdaftar aktif untuk mengikat subkoleksi riwayat simulasi 9-Box SIMATA secara privat.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID pengguna Firebase Auth pemilik profil."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Nama tampilan atau inisial ASN."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan profil (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir (server timestamp)."
+        }
+      },
+      "required": ["ownerUid", "displayName", "createdAt", "updatedAt"]
+    },
+    "TalentSimulation": {
+      "title": "Riwayat Simulasi 9-Box SIMATA ASN",
+      "description": "Catatan satu sesi simulasi pemetaan 9-Box berdasarkan Kepka BKN No. 411 Tahun 2025 beserta tingkat keyakinan (confidenceScore) dan progres daftar cek MyASN.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID pemilik dokumen simulasi."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Label periode atau nama skenario simulasi."
+        },
+        "pegawaiName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Nama atau inisial ASN pada laporan simulasi."
+        },
+        "statusAsn": {
+          "type": "string",
+          "enum": ["PNS", "PPPK"],
+          "description": "Status kepegawaian ASN."
+        },
+        "kelompokJabatan": {
+          "type": "string",
+          "enum": ["JPT", "Administrator", "Pengawas", "Fungsional", "Pelaksana"],
+          "description": "Kelompok jabatan ASN."
+        },
+        "jenjangFungsional": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Jenjang jabatan fungsional atau keterangan jabatan."
+        },
+        "tipeInstansi": {
+          "type": "string",
+          "enum": ["Pusat", "Daerah"],
+          "description": "Lingkup instansi pemerintah."
+        },
+        "assessmentMode": {
+          "type": "string",
+          "enum": ["resmi", "estimasi"],
+          "description": "Mode pengisian skor potensi dan kompetensi."
+        },
+        "scoreX": {
+          "type": "number",
+          "description": "Nilai total Sumbu X Potensial (0-100)."
+        },
+        "scoreY": {
+          "type": "number",
+          "description": "Nilai total Sumbu Y Kinerja (0-100)."
+        },
+        "talentScore": {
+          "type": "number",
+          "description": "Nilai gabungan Talenta (0-100)."
+        },
+        "boxNumber": {
+          "type": "number",
+          "description": "Nomor kotak pemetaan 9-Box (1 sampai 9)."
+        },
+        "isEstimated": {
+          "type": "boolean",
+          "description": "Penanda apakah simulasi menggunakan estimasi kuesioner mandiri."
+        },
+        "confidenceScore": {
+          "type": "number",
+          "description": "Skor tingkat keyakinan data simulasi (0-100%)."
+        },
+        "inputSnapshot": {
+          "type": "object",
+          "description": "Map nilai mentah seluruh sub-indikator Sumbu X dan Sumbu Y."
+        },
+        "myAsnChecklist": {
+          "type": "array",
+          "description": "Daftar ID item sinkronisasi data MyASN/SIASN yang sudah ditandai selesai (maksimal 7 item)."
+        },
+        "ekinerjaSummary": {
+          "type": "object",
+          "$ref": "#/entities/EkinerjaSummary",
+          "description": "Ringkasan opsional siklus Asisten e-Kinerja saat simulasi disimpan (periode, jumlah RHK lulus audit, rasio realisasi, kode bukti sah maks. 20 item, dan status sinkronisasi SIASN/MyASN)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan catatan simulasi (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir (server timestamp)."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "label",
+        "pegawaiName",
+        "statusAsn",
+        "kelompokJabatan",
+        "jenjangFungsional",
+        "tipeInstansi",
+        "assessmentMode",
+        "scoreX",
+        "scoreY",
+        "talentScore",
+        "boxNumber",
+        "isEstimated",
+        "confidenceScore",
+        "inputSnapshot",
+        "myAsnChecklist",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EkinerjaSummary": {
+      "title": "Ringkasan Ringkas Siklus Asisten e-Kinerja",
+      "description": "Objek map opsional yang tersimpan di dalam TalentSimulation tanpa membawa log harian rinci atau array tak terbatas.",
+      "type": "object",
+      "properties": {
+        "periodName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Nama periode aktif e-Kinerja (mis. Triwulanan 1, Bulanan 4, Tahunan 2026)."
+        },
+        "periodType": {
+          "type": "string",
+          "enum": ["Periodik", "Tahunan"],
+          "description": "Jenis siklus evaluasi periode."
+        },
+        "year": {
+          "type": "number",
+          "description": "Tahun siklus kinerja (2024-2035)."
+        },
+        "cutoffDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Tanggal Batas Pengisian (cutoff) format ISO YYYY-MM-DD."
+        },
+        "totalRhkCount": {
+          "type": "number",
+          "description": "Total jumlah RHK yang dirancang pada periode (0-50)."
+        },
+        "auditedRhkCount": {
+          "type": "number",
+          "description": "Jumlah RHK yang lulus audit 1-baris (0-totalRhkCount)."
+        },
+        "realizationRatioPercent": {
+          "type": "number",
+          "description": "Rasio realisasi capaian saat tutup data dalam persen (0-200)."
+        },
+        "validEvidenceCodes": {
+          "type": "array",
+          "description": "Daftar kode bukti dukung sah saat cutoff (maksimal 20 item, maks. 24 karakter per kode)."
+        },
+        "myAsnSynced": {
+          "type": "boolean",
+          "description": "Status sinkronisasi predikat e-Kinerja ke profil MyASN/SIASN."
+        },
+        "jfCreditConverted": {
+          "type": "boolean",
+          "description": "Status konversi Angka Kredit Jabatan Fungsional."
+        },
+        "tppVerified": {
+          "type": "boolean",
+          "description": "Status verifikasi dokumen pendukung TPP / Tukin."
+        }
+      },
+      "required": [
+        "periodName",
+        "periodType",
+        "year",
+        "cutoffDate",
+        "totalRhkCount",
+        "auditedRhkCount",
+        "realizationRatioPercent",
+        "validEvidenceCodes",
+        "myAsnSynced",
+        "jfCreditConverted",
+        "tppVerified"
+      ]
+    },
+    "WeightConfig": {
+      "title": "Konfigurasi Bobot Visual SIMATA (Setting Administrator)",
+      "description": "Kustomisasi bobot komponen Sumbu Y dan Sumbu X oleh Administrator dengan syarat total bobot masing-masing sumbu WAJIB tepat 100%.",
+      "type": "object",
+      "properties": {
+        "yKinerjaUtama": { "type": "number", "description": "Bobot Kinerja Utama SKP (0-100)." },
+        "yPenghargaan": { "type": "number", "description": "Bobot Penghargaan/Inovasi (0-100)." },
+        "yPenugasanTim": { "type": "number", "description": "Bobot Penugasan Tim Kerja Strategis (0-100)." },
+        "yUmpanBalik360": { "type": "number", "description": "Bobot Umpan Balik 360 BerAKHLAK (0-100)." },
+        "xKompetensiAsesmen": { "type": "number", "description": "Bobot Penilaian Kompetensi/SKJ (0-100)." },
+        "xPengembanganDiklat": { "type": "number", "description": "Bobot Pengembangan Kompetensi/Diklat (0-100)." },
+        "xPengalamanJabatan": { "type": "number", "description": "Bobot Pengalaman Jabatan (0-100)." },
+        "xPotensiCact": { "type": "number", "description": "Bobot Potensi ProASN/CACT (0-100)." },
+        "xPendidikanFormal": { "type": "number", "description": "Bobot Pendidikan Formal (0-100)." },
+        "xKesesuaianBidang": { "type": "number", "description": "Bobot Kesesuaian Bidang Ilmu (0-100)." },
+        "xIntegritasDisiplin": { "type": "number", "description": "Bobot Integritas & Moralitas (0-100)." },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedByEmail": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "yKinerjaUtama",
+        "yPenghargaan",
+        "yPenugasanTim",
+        "yUmpanBalik360",
+        "xKompetensiAsesmen",
+        "xPengembanganDiklat",
+        "xPengalamanJabatan",
+        "xPotensiCact",
+        "xPendidikanFormal",
+        "xKesesuaianBidang",
+        "xIntegritasDisiplin",
+        "updatedByUid",
+        "updatedByEmail",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/appSettings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/WeightConfig"
+      },
+      "description": "Pengaturan global aplikasi termasuk kustomisasi bobot komponen SIMATA (weightConfig) yang dikelola Administrator."
+    },
+    "/authorizedUsers/{emailHash}": {
+      "schema": {
+        "$ref": "#/entities/AuthorizedUser"
+      },
+      "description": "Daftar akun terverifikasi yang diizinkan menggunakan aplikasi, dikelola oleh Administrator."
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Dokumen induk profil pengguna terdaftar aktif untuk verifikasi kepemilikan subkoleksi simulasi."
+    },
+    "/users/{userId}/simulations/{simId}": {
+      "schema": {
+        "$ref": "#/entities/TalentSimulation"
+      },
+      "description": "Riwayat simulasi pemetaan 9-Box SIMATA ASN milik masing-masing pengguna terdaftar aktif."
+    }
+  }
+}

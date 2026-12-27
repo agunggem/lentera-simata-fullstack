@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+data/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+*.log
+.env*
+!.env.example
+.agents/
+.aistudio/
+.antigravity/
+.vscode/
+firebase-applet-config.json

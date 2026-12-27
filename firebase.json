@@ -1,0 +1,8 @@
+{
+  "firestore": {
+    "databaseId": "ai-studio-lenterasimatav22-9338b691-e9c0-4a75-8372-ae522a0d906d",
+    "rules": "firestore.rules",
+    "edition": "ENTERPRISE",
+    "dataAccessMode": "FIRESTORE_NATIVE"
+  }
+}

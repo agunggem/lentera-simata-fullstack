@@ -1,0 +1,528 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Primitives ---
+    function isVerifiedAuth() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+
+    function emailHashOf(email) {
+      return hashing.sha256(email.lower().toUtf8()).toHexString().lower();
+    }
+
+    function myEmailHash() {
+      return emailHashOf(request.auth.token.email);
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedAuth()
+        && request.auth.token.email.lower() == 'agunggem64@gmail.com';
+    }
+
+    function isValidEmailHash(hashId) {
+      return hashId is string
+        && hashId.size() == 64
+        && hashId.matches('^[a-f0-9]{64}$');
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function hasActiveAuthorizedDoc(requireAdmin) {
+      let emailDoc = /databases/$(database)/documents/authorizedUsers/$(myEmailHash());
+      return exists(emailDoc)
+        && get(emailDoc).data.status == 'active'
+        && (!requireAdmin || get(emailDoc).data.role == 'admin');
+    }
+
+    function isAdmin() {
+      return isVerifiedAuth()
+        && (request.auth.token.email.lower() == 'agunggem64@gmail.com' || hasActiveAuthorizedDoc(true));
+    }
+
+    function isAuthorizedUser() {
+      return isVerifiedAuth()
+        && (request.auth.token.email.lower() == 'agunggem64@gmail.com' || hasActiveAuthorizedDoc(false));
+    }
+
+    function isAuthorizedOwner(userId) {
+      return request.auth.uid == userId
+        && isAuthorizedUser();
+    }
+
+    function hasUserProfile(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidAuthorizedUser(data, emailHash) {
+      return data.size() == 11
+        && data.keys().hasAll([
+          'emailHash',
+          'email',
+          'fullName',
+          'unitKerja',
+          'notes',
+          'role',
+          'status',
+          'addedByUid',
+          'addedByEmail',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().toSet().hasOnly([
+          'emailHash',
+          'email',
+          'fullName',
+          'unitKerja',
+          'notes',
+          'role',
+          'status',
+          'addedByUid',
+          'addedByEmail',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidEmailHash(data.emailHash)
+        && data.emailHash == emailHash
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 160
+        && data.email == data.email.lower()
+        && emailHashOf(data.email) == emailHash
+        && data.fullName is string
+        && data.fullName.size() >= 1
+        && data.fullName.size() <= 120
+        && data.unitKerja is string
+        && data.unitKerja.size() <= 160
+        && data.notes is string
+        && data.notes.size() <= 240
+        && data.role in ['admin', 'user']
+        && data.status in ['active', 'revoked']
+        && isValidId(data.addedByUid)
+        && data.addedByEmail is string
+        && data.addedByEmail.size() >= 5
+        && data.addedByEmail.size() <= 160
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (data.email != 'agunggem64@gmail.com' || (data.role == 'admin' && data.status == 'active'));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.size() == 4
+        && data.keys().hasAll(['ownerUid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().toSet().hasOnly(['ownerUid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.ownerUid == request.auth.uid
+        && data.ownerUid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isScoreRange(val) {
+      return val is number && val >= 0 && val <= 100;
+    }
+
+    function isValidRubricList(listVal) {
+      return listVal is list
+        && listVal.size() == 4
+        && listVal.hasOnly([1, 2, 3, 4, 5]);
+    }
+
+    function isValidChecklist(listVal) {
+      return listVal is list
+        && listVal.size() <= 7
+        && listVal.hasOnly([
+          'skp_ekinerja',
+          'jp_diklat',
+          'ijazah_gelar',
+          'riwayat_jabatan',
+          'penghargaan',
+          'sk_tim_kerja',
+          'hasil_asesmen'
+        ]);
+    }
+
+    function isValidInputSnapshot(snap) {
+      return snap is map
+        && snap.size() == 13
+        && snap.keys().hasOnly([
+          'skpPredikat',
+          'penghargaanScore',
+          'timKerjaScore',
+          'umpanBalik360Score',
+          'kompetensiResmi',
+          'potensiResmi',
+          'rubrikKompetensi',
+          'rubrikPotensi',
+          'jpDiklat',
+          'pengalamanJabatanScore',
+          'pendidikan',
+          'kesesuaianBidang',
+          'disiplinStatus'
+        ])
+        && snap.skpPredikat in ['sangat_baik', 'baik', 'butuh_perbaikan', 'kurang', 'sangat_kurang']
+        && isScoreRange(snap.penghargaanScore)
+        && isScoreRange(snap.timKerjaScore)
+        && isScoreRange(snap.umpanBalik360Score)
+        && isScoreRange(snap.kompetensiResmi)
+        && isScoreRange(snap.potensiResmi)
+        && isValidRubricList(snap.rubrikKompetensi)
+        && isValidRubricList(snap.rubrikPotensi)
+        && snap.jpDiklat is number && snap.jpDiklat >= 0 && snap.jpDiklat <= 200
+        && isScoreRange(snap.pengalamanJabatanScore)
+        && snap.pendidikan in ['sma_d2', 'd3', 'd4_s1', 's2', 's3']
+        && snap.kesesuaianBidang in ['sangat_sesuai', 'sesuai', 'cukup_sesuai', 'kurang_sesuai']
+        && snap.disiplinStatus in ['bersih', 'ringan', 'sedang', 'berat', 'sedang_menjalani'];
+    }
+
+    function isValidEvidenceCode(code) {
+      return code is string
+        && code.size() >= 1
+        && code.size() <= 24
+        && code.matches('^[A-Za-z0-9_-]+$');
+    }
+
+    function isValidEkinerjaSummary(summary) {
+      return summary is map
+        && summary.size() == 11
+        && summary.keys().hasOnly([
+          'periodName',
+          'periodType',
+          'year',
+          'cutoffDate',
+          'totalRhkCount',
+          'auditedRhkCount',
+          'realizationRatioPercent',
+          'validEvidenceCodes',
+          'myAsnSynced',
+          'jfCreditConverted',
+          'tppVerified'
+        ])
+        && summary.periodName is string && summary.periodName.size() >= 1 && summary.periodName.size() <= 40
+        && summary.periodType in ['Periodik', 'Tahunan']
+        && summary.year is number && summary.year >= 2024 && summary.year <= 2035
+        && summary.cutoffDate is string && summary.cutoffDate.size() == 10 && summary.cutoffDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && summary.totalRhkCount is number && summary.totalRhkCount >= 0 && summary.totalRhkCount <= 50
+        && summary.auditedRhkCount is number && summary.auditedRhkCount >= 0 && summary.auditedRhkCount <= summary.totalRhkCount
+        && summary.realizationRatioPercent is number && summary.realizationRatioPercent >= 0 && summary.realizationRatioPercent <= 200
+        && summary.validEvidenceCodes is list && summary.validEvidenceCodes.size() <= 20
+        && (summary.validEvidenceCodes.size() == 0 || isValidEvidenceCode(summary.validEvidenceCodes[0]))
+        && summary.myAsnSynced is bool
+        && summary.jfCreditConverted is bool
+        && summary.tppVerified is bool;
+    }
+
+    function isValidSimulationUpdateKeys(changedKeys) {
+      return changedKeys.hasOnly(['myAsnChecklist', 'updatedAt'])
+        || changedKeys.hasOnly(['label', 'updatedAt'])
+        || changedKeys.hasOnly([
+          'label',
+          'pegawaiName',
+          'statusAsn',
+          'kelompokJabatan',
+          'jenjangFungsional',
+          'tipeInstansi',
+          'assessmentMode',
+          'scoreX',
+          'scoreY',
+          'talentScore',
+          'boxNumber',
+          'isEstimated',
+          'confidenceScore',
+          'inputSnapshot',
+          'myAsnChecklist',
+          'ekinerjaSummary',
+          'updatedAt'
+        ]);
+    }
+
+    function isValidSimulation(data, userId) {
+      return data.size() >= 17
+        && data.size() <= 19
+        && data.keys().hasOnly([
+          'ownerUid',
+          'label',
+          'pegawaiName',
+          'statusAsn',
+          'kelompokJabatan',
+          'jenjangFungsional',
+          'tipeInstansi',
+          'assessmentMode',
+          'scoreX',
+          'scoreY',
+          'talentScore',
+          'boxNumber',
+          'isEstimated',
+          'confidenceScore',
+          'inputSnapshot',
+          'myAsnChecklist',
+          'ekinerjaSummary',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerUid == request.auth.uid
+        && data.ownerUid == userId
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 120
+        && data.pegawaiName is string && data.pegawaiName.size() <= 100
+        && data.statusAsn in ['PNS', 'PPPK']
+        && data.kelompokJabatan in ['JPT', 'Administrator', 'Pengawas', 'Fungsional', 'Pelaksana']
+        && data.jenjangFungsional is string && data.jenjangFungsional.size() <= 60
+        && data.tipeInstansi in ['Pusat', 'Daerah']
+        && data.assessmentMode in ['resmi', 'estimasi']
+        && isScoreRange(data.scoreX)
+        && isScoreRange(data.scoreY)
+        && isScoreRange(data.talentScore)
+        && data.boxNumber is number && data.boxNumber >= 1 && data.boxNumber <= 9
+        && data.isEstimated is bool
+        && (!('confidenceScore' in data) || isScoreRange(data.confidenceScore))
+        && (!('ekinerjaSummary' in data) || isValidEkinerjaSummary(data.ekinerjaSummary))
+        && isValidInputSnapshot(data.inputSnapshot)
+        && isValidChecklist(data.myAsnChecklist)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWeightConfig(data) {
+      return data.size() == 14
+        && data.keys().hasAll([
+          'yKinerjaUtama',
+          'yPenghargaan',
+          'yPenugasanTim',
+          'yUmpanBalik360',
+          'xKompetensiAsesmen',
+          'xPengembanganDiklat',
+          'xPengalamanJabatan',
+          'xPotensiCact',
+          'xPendidikanFormal',
+          'xKesesuaianBidang',
+          'xIntegritasDisiplin',
+          'updatedByUid',
+          'updatedByEmail',
+          'updatedAt'
+        ])
+        && data.keys().toSet().hasOnly([
+          'yKinerjaUtama',
+          'yPenghargaan',
+          'yPenugasanTim',
+          'yUmpanBalik360',
+          'xKompetensiAsesmen',
+          'xPengembanganDiklat',
+          'xPengalamanJabatan',
+          'xPotensiCact',
+          'xPendidikanFormal',
+          'xKesesuaianBidang',
+          'xIntegritasDisiplin',
+          'updatedByUid',
+          'updatedByEmail',
+          'updatedAt'
+        ])
+        && isScoreRange(data.yKinerjaUtama)
+        && isScoreRange(data.yPenghargaan)
+        && isScoreRange(data.yPenugasanTim)
+        && isScoreRange(data.yUmpanBalik360)
+        && (data.yKinerjaUtama + data.yPenghargaan + data.yPenugasanTim + data.yUmpanBalik360) == 100
+        && isScoreRange(data.xKompetensiAsesmen)
+        && isScoreRange(data.xPengembanganDiklat)
+        && isScoreRange(data.xPengalamanJabatan)
+        && isScoreRange(data.xPotensiCact)
+        && isScoreRange(data.xPendidikanFormal)
+        && isScoreRange(data.xKesesuaianBidang)
+        && isScoreRange(data.xIntegritasDisiplin)
+        && (data.xKompetensiAsesmen + data.xPengembanganDiklat + data.xPengalamanJabatan + data.xPotensiCact + data.xPendidikanFormal + data.xKesesuaianBidang + data.xIntegritasDisiplin) == 100
+        && isValidId(data.updatedByUid)
+        && data.updatedByEmail is string
+        && data.updatedByEmail.size() >= 5
+        && data.updatedByEmail.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /appSettings/{settingId} ---
+    match /appSettings/{settingId} {
+      allow get: if isVerifiedAuth()
+        && isValidId(settingId)
+        && settingId == 'weightConfig'
+        && isAuthorizedUser();
+
+      allow list: if false;
+
+      allow create: if isVerifiedAuth()
+        && isValidId(settingId)
+        && settingId == 'weightConfig'
+        && isValidWeightConfig(incoming())
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedByEmail == request.auth.token.email.lower()
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedAuth()
+        && isValidId(settingId)
+        && settingId == 'weightConfig'
+        && isValidWeightConfig(incoming())
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedByEmail == request.auth.token.email.lower()
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'yKinerjaUtama',
+          'yPenghargaan',
+          'yPenugasanTim',
+          'yUmpanBalik360',
+          'xKompetensiAsesmen',
+          'xPengembanganDiklat',
+          'xPengalamanJabatan',
+          'xPotensiCact',
+          'xPendidikanFormal',
+          'xKesesuaianBidang',
+          'xIntegritasDisiplin',
+          'updatedByUid',
+          'updatedByEmail',
+          'updatedAt'
+        ])
+        && isAdmin();
+
+      allow delete: if false;
+    }
+
+    // --- Collection: /authorizedUsers/{emailHash} ---
+    match /authorizedUsers/{emailHash} {
+      // Users can ONLY read their own allowlist entry to verify access; Admins can read any entry.
+      allow get: if isVerifiedAuth()
+        && isValidEmailHash(emailHash)
+        && (emailHash == myEmailHash() || isAdmin());
+
+      // Only verified active Admins can list registered accounts; non-admins are always denied.
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedAuth()
+        && isValidEmailHash(emailHash)
+        && isValidAuthorizedUser(incoming(), emailHash)
+        && incoming().addedByUid == request.auth.uid
+        && incoming().addedByEmail == request.auth.token.email.lower()
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedAuth()
+        && isValidEmailHash(emailHash)
+        && isValidAuthorizedUser(incoming(), emailHash)
+        && incoming().emailHash == existing().emailHash
+        && incoming().email == existing().email
+        && incoming().addedByUid == existing().addedByUid
+        && incoming().addedByEmail == existing().addedByEmail
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (existing().email != 'agunggem64@gmail.com' || (incoming().role == 'admin' && incoming().status == 'active'))
+        && isAdmin()
+        && (
+          // Action 1: Toggle active/revoked status
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ||
+          // Action 2: Change user/admin role
+          incoming().diff(existing()).affectedKeys().hasOnly(['role', 'updatedAt'])
+          ||
+          // Action 3: Edit employee details
+          incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'unitKerja', 'notes', 'updatedAt'])
+          ||
+          // Action 4: Re-register / full editable update
+          incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'unitKerja', 'notes', 'role', 'status', 'updatedAt'])
+        );
+
+      allow delete: if isVerifiedAuth()
+        && isValidEmailHash(emailHash)
+        && existing().email != 'agunggem64@gmail.com'
+        && isAdmin();
+    }
+
+    // --- Collection: /users/{userId} ---
+    match /users/{userId} {
+      allow get: if isVerifiedAuth()
+        && isValidId(userId)
+        && isAuthorizedOwner(userId);
+
+      allow list: if false;
+
+      allow create: if isVerifiedAuth()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAuthorizedOwner(userId);
+
+      allow update: if isVerifiedAuth()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+        && isAuthorizedOwner(userId);
+
+      allow delete: if false;
+
+      // --- Subcollection: /users/{userId}/simulations/{simId} ---
+      match /simulations/{simId} {
+        allow get: if isVerifiedAuth()
+          && isValidId(userId)
+          && isValidId(simId)
+          && (resource == null || resource.data.ownerUid == request.auth.uid)
+          && isAuthorizedOwner(userId)
+          && hasUserProfile(userId);
+
+        allow list: if isVerifiedAuth()
+          && isValidId(userId)
+          && resource.data.ownerUid == request.auth.uid
+          && isAuthorizedOwner(userId);
+
+        allow create: if isVerifiedAuth()
+          && isValidId(userId)
+          && isValidId(simId)
+          && isValidSimulation(incoming(), userId)
+          && 'confidenceScore' in incoming()
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isAuthorizedOwner(userId)
+          && hasUserProfile(userId);
+
+        allow update: if isVerifiedAuth()
+          && isValidId(userId)
+          && isValidId(simId)
+          && isValidSimulation(incoming(), userId)
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && isAuthorizedOwner(userId)
+          && hasUserProfile(userId)
+          && isValidSimulationUpdateKeys(incoming().diff(existing()).affectedKeys());
+
+        allow delete: if isVerifiedAuth()
+          && isValidId(userId)
+          && isValidId(simId)
+          && existing().ownerUid == request.auth.uid
+          && isAuthorizedOwner(userId)
+          && hasUserProfile(userId);
+      }
+    }
+  }
+}
