@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lembar Saku (Quick Start Guide) — Lentera SIMATA v2.2.1</title>
+  <link rel="stylesheet" href="../assets/doc-styles.css" />
+  <style>
+    .qs-page { padding: 22px 28px; }
+    .qs-header { display: flex; justify-content: space-between; align-items: center; background: #0F2744; color: #fff; padding: 16px 20px; border-radius: 10px; border-bottom: 4px solid #B4861C; margin-bottom: 14px; }
+    .qs-header h1 { margin: 0; font-size: 20px; }
+    .qs-header p { margin: 2px 0 0; font-size: 11.5px; color: #EFE0B8; }
+    .qs-url { background: rgba(255,255,255,0.12); border: 1px solid rgba(239,224,184,0.45); padding: 6px 12px; border-radius: 8px; font-family: Consolas, monospace; font-size: 11.5px; color: #fff; }
+    .step-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .step-card { border: 1px solid #CBD5E1; border-radius: 9px; padding: 10px 13px; background: #fff; }
+    .step-num { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 50%; background: #0F2744; color: #EFE0B8; font-weight: 700; font-size: 12px; margin-right: 6px; }
+    .step-card h3 { margin: 0 0 6px; font-size: 13px; color: #0F2744; display: flex; align-items: center; }
+    .step-card ul { margin: 0; padding-left: 18px; font-size: 11.5px; }
+    .step-card li { margin-bottom: 3px; }
+    .matrix-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; font-size: 10.5px; text-align: center; }
+    .matrix-mini div { padding: 5px 4px; border-radius: 5px; border: 1px solid #CBD5E1; background: #F8FAFC; }
+    .matrix-mini .tp { background: #FDFBF4; border-color: #DFC684; font-weight: 700; color: #8A6411; }
+    .qs-bottom { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      .qs-page { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-brand">Lentera SIMATA v2.2.1 · Lembar Saku 1 Halaman (Quick Start Guide)</div>
+    <div class="toolbar-actions">
+      <button class="btn btn-gold" onclick="window.print()">Cetak / Simpan PDF (1 Halaman A4)</button>
+    </div>
+  </div>
+
+  <main class="page qs-page">
+    <div class="qs-header">
+      <div>
+        <h1>LEMBAR SAKU — LENTERA SIMATA v2.2.1</h1>
+        <p>Panduan Cepat 1 Halaman untuk Pegawai ASN &amp; OPD · Kepka BKN No. 411/2025 · PermenPANRB No. 6/2022 &amp; 20/2025</p>
+      </div>
+      <div class="qs-url">lentera-simata-fullstack.vercel.app</div>
+    </div>
+
+    <div class="step-grid">
+      <div class="step-card">
+        <h3><span class="step-num">1</span> Aktivasi &amp; Login Akun ASN</h3>
+        <ul>
+          <li>Buka <code>https://lentera-simata-fullstack.vercel.app</code> di Chrome/Edge (Laptop atau HP).</li>
+          <li><strong>Baru pertama kali?</strong> Klik tab <strong>Daftar / Aktivasi Akun</strong> → masukkan email yang telah didaftarkan Admin OPD, NIP 18 digit, dan buat kata sandi (min. 8 karakter).</li>
+          <li><strong>Sudah punya sandi?</strong> Pilih tab <strong>Masuk Akun</strong> → login memakai <strong>Email atau NIP</strong> + kata sandi.</li>
+          <li>Lupa sandi? Hubungi Admin OPD untuk <em>Reset Sandi</em> instan.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <h3><span class="step-num">2</span> Isi Simulator 9-Box (4 Tahap)</h3>
+        <ul>
+          <li>Buka tab <strong>Simulator &amp; Target</strong>:</li>
+          <li><strong>Tahap 1:</strong> Lengkapi profil jabatan (JPT/Adm/Pengawas/JF/Pelaksana) &amp; disiplin PP 94/2021.</li>
+          <li><strong>Tahap 2 (Sumbu Y — Kinerja):</strong> Predikat SKP (60%), Penghargaan (15%), Tim Kerja (15%), 360° BerAKHLAK (10%).</li>
+          <li><strong>Tahap 3 (Sumbu X — Potensial):</strong> Pilih Mode <em>Nilai Resmi BKN</em> atau <em>Estimasi Mandiri</em> (8 rubrik), JP Diklat, Pengalaman, Pendidikan, &amp; Integritas.</li>
+          <li><strong>Tahap 4:</strong> Lihat posisi 9-Box, <em>What-If Target</em>, Mode Nilai Dasar/Spesifik, &amp; Profiling ProASN.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <h3><span class="step-num">3</span> Gunakan Asisten e-Kinerja &amp; AI</h3>
+        <ul>
+          <li>Buka tab <strong>Asisten e-Kinerja</strong> untuk menyiapkan <strong>Pra-Tindakan</strong> (Audit 1-Baris RHK), <strong>Pelaksanaan</strong> (Log FWA/SRIKANDI &amp; Indeks Bukti), dan <strong>Pasca-Tindakan</strong> (Realisasi, Keberatan maks. 1x, sinkron ke Sumbu Y).</li>
+          <li>Di bagian bawah Ruang Kerja Simulator, gunakan <strong>Asisten Analisis AI</strong> untuk bertanya skenario <em>What-If</em> berbasis ketentuan resmi SIMATA BKN.</li>
+          <li>Tandai progres <strong>Checklist MyASN/SIASN (7 item)</strong> agar data SIASN selalu mutakhir.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <h3><span class="step-num">4</span> Simpan ke Cloud &amp; Cetak PDF A4</h3>
+        <ul>
+          <li>Klik <strong>Simpan ke Riwayat Akun</strong> agar hasil simulasi &amp; ringkasan e-Kinerja tersimpan permanen di database cloud (privat per akun).</li>
+          <li>Buka tab <strong>Riwayat</strong> untuk membandingkan tren antar periode (Triwulan / Tahunan) lintas perangkat.</li>
+          <li>Klik <strong>Unduh PDF</strong> untuk memperoleh laporan vektor A4 lengkap (Matriks 9-Box, IDP 70:20:10, Profiling ProASN, &amp; Lampiran e-Kinerja 5D–5F).</li>
+          <li>Klik ikon kunci (🔑) di pojok kanan atas kapan saja untuk mengganti kata sandi pribadi.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qs-bottom">
+      <div class="step-card">
+        <h3>Peta Matriks 9-Box Resmi (Kepka BKN No. 411/2025)</h3>
+        <div class="matrix-mini">
+          <div><strong>Kotak 6</strong><br/>Y≥80 · X&lt;60</div>
+          <div class="tp"><strong>Kotak 8 ★</strong><br/>Y≥80 · X 60–&lt;80<br/>Talent Pool (IDP)</div>
+          <div class="tp"><strong>Kotak 9 ★★</strong><br/>Y≥80 · X≥80<br/>Retensi / Suksesi</div>
+          <div><strong>Kotak 3</strong><br/>Y 60–&lt;80 · X&lt;60</div>
+          <div><strong>Kotak 5</strong><br/>Y 60–&lt;80 · X 60–&lt;80</div>
+          <div class="tp"><strong>Kotak 7 ★</strong><br/>Y 60–&lt;80 · X≥80<br/>Talent Pool (IDP)</div>
+          <div><strong>Kotak 1</strong><br/>Y&lt;60 · X&lt;60</div>
+          <div><strong>Kotak 2</strong><br/>Y&lt;60 · X 60–&lt;80</div>
+          <div><strong>Kotak 4</strong><br/>Y&lt;60 · X≥80</div>
+        </div>
+        <p style="font-size:10.5px; margin:6px 0 0; color:#475569;"><strong>Talent Pool (Kotak 7, 8, 9):</strong> Kelompok Rencana Suksesi. Kotak 9 = <em>Retensi Talenta (Ready to Use)</em>; Kotak 7 &amp; 8 = <em>Pengembangan Talenta (IDP 70:20:10)</em>.</p>
+      </div>
+
+      <div class="step-card" style="background:#FDFBF4; border-color:#DFC684;">
+        <h3>Checklist Cepat Admin OPD</h3>
+        <ul>
+          <li>Masuk memakai akun Administrator → buka tab <strong>Kelola Akses</strong>.</li>
+          <li>Daftarkan pegawai secara <strong>Satuan</strong> atau <strong>Massal (maks. 20 baris/simpan)</strong> format <code>email, Nama, Unit Kerja</code>.</li>
+          <li>Nonaktifkan akses (<em>Revoke</em>) bagi pegawai mutasi/pensiun agar sesi langsung terputus.</li>
+          <li>Sesuaikan bobot instansi (bila diperlukan) pada <strong>Setting Visual Bobot</strong> (wajib tepat 100% Y &amp; 100% X).</li>
+          <li>Unduh <strong>PDF Daftar Akun</strong> (A4 Lanskap) sebagai lampiran laporan kepegawaian.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="doc-footer" style="margin-top:12px; padding-top:8px;">
+      <span>Lentera SIMATA v2.2.1 Full-Stack · Lembar Saku Sosialisasi OPD</span>
+      <span>Bantuan: Menu <strong>Bantuan</strong> di dalam Aplikasi · Meja Bantuan Resmi</span>
+    </div>
+  </main>
+</body>
+</html>

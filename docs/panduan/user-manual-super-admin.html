@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Panduan Super Admin &amp; Admin OPD — Lentera SIMATA v2.2.1</title>
+  <link rel="stylesheet" href="../assets/doc-styles.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-brand">Lentera SIMATA v2.2.1 · Buku Panduan Super Admin &amp; Admin OPD</div>
+    <div class="toolbar-actions">
+      <button class="btn btn-gold" onclick="window.print()">Cetak / Simpan PDF (A4)</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="doc-header">
+      <p class="doc-kicker">Buku Panduan Pengguna Resmi · Edisi Administrator</p>
+      <h1 class="doc-title">Panduan Pengelolaan Portal bagi Super Admin &amp; Administrator OPD</h1>
+      <p class="doc-subtitle">Pengaturan Akses Pengguna, Pendaftaran Massal, Reset Sandi, Kustomisasi Bobot Visual SIMATA, dan Audit Keamanan Lentera SIMATA v2.2.1 Full-Stack</p>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><span>Sasaran Pembaca</span><strong>Super Admin (BKD/BKPSDM) &amp; Admin OPD</strong></div>
+      <div class="meta-item"><span>URL Portal</span><strong>lentera-simata-fullstack.vercel.app</strong></div>
+      <div class="meta-item"><span>Versi Dokumen</span><strong>v2.2.1 Full-Stack (Des 2026)</strong></div>
+      <div class="meta-item"><span>Basis Data</span><strong>Neon PostgreSQL (Cloud Permanen)</strong></div>
+    </div>
+
+    <h2>1. Pemisahan Peran: Super Admin vs Administrator OPD</h2>
+    <p>Lentera SIMATA menerapkan pengendalian akses berbasis peran (<em>Role-Based Access Control / RBAC</em>) yang divalidasi langsung di sisi server Express pada setiap permintaan API:</p>
+    <div class="grid-2">
+      <div class="card" style="background:#FDFBF4; border-color:#DFC684;">
+        <div class="card-title">Super Admin (Admin Utama Sistem)</div>
+        <ul>
+          <li>Akun bawaan terproteksi permanen (<code>is_super_admin = 1</code>) — tidak dapat dinonaktifkan, diturunkan perannya, atau dihapus oleh siapa pun.</li>
+          <li>Menunjuk dan mencabut hak akses <strong>Administrator OPD</strong>.</li>
+          <li>Mengelola kebijakan global server (<code>ALLOW_SELF_REGISTRATION</code>, <code>JWT_SECRET</code>, <code>GEMINI_API_KEY</code>) di dashboard Vercel.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Administrator Instansi / OPD</div>
+        <ul>
+          <li>Mendaftarkan pegawai ASN satuan maupun massal (hingga 20 akun per proses) lengkap dengan Email, NIP, Nama, dan Unit Kerja.</li>
+          <li>Melakukan <strong>Edit detail</strong>, <strong>Reset Sandi</strong>, <strong>Aktif/Nonaktifkan</strong> akses (memutus sesi aktif secara instan), dan mengunduh <strong>PDF Daftar Akun</strong>.</li>
+          <li>Menyesuaikan <strong>Bobot Visual SIMATA</strong> (Sumbu Y = 100%, Sumbu X = 100%).</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="figure">
+      <img src="../visual/diagram-arsitektur-rbac.svg" alt="Diagram Arsitektur Full-Stack dan Hak Akses RBAC Lentera SIMATA" />
+      <figcaption>Gambar 1. Arsitektur Cloud Full-Stack dan Matriks Pemisahan Hak Akses RBAC Lentera SIMATA v2.2.1.</figcaption>
+    </figure>
+
+    <h2>2. Login Administrator &amp; Pengamanan Kata Sandi</h2>
+    <ol>
+      <li>Buka <code>https://lentera-simata-fullstack.vercel.app</code> di browser desktop maupun ponsel.</li>
+      <li>Masukkan <strong>Email Administrator</strong> (atau NIP bila sudah didaftarkan) dan <strong>Kata Sandi</strong>, lalu klik <strong>Masuk ke Portal</strong>.</li>
+      <li>Setelah masuk, klik ikon kunci (<strong>🔑 Ubah Kata Sandi</strong>) di bilah navigasi kanan atas untuk mengganti kata sandi secara berkala. Perubahan sandi otomatis mencabut seluruh sesi lama di perangkat lain.</li>
+    </ol>
+
+    <figure class="figure">
+      <img src="../screenshots/desktop-login.png" alt="Tampilan Gerbang Autentikasi Mandiri Lentera SIMATA" />
+      <figcaption>Gambar 2. Gerbang Masuk Autentikasi Mandiri berbasis Email/NIP dan Kata Sandi.</figcaption>
+    </figure>
+
+    <div class="page-break"></div>
+
+    <h2>3. Mengelola Daftar Akun Terdaftar (Tab Kelola Akses)</h2>
+    <p>Klik menu <strong>Kelola Akses</strong> di bilah navigasi atas untuk membuka pusat administrasi pengguna:</p>
+
+    <h3>3.1 Pendaftaran Akun Satuan</h3>
+    <ol>
+      <li>Pilih tab <strong>Daftar Satuan</strong> pada kartu <em>Daftarkan Akun Baru</em>.</li>
+      <li>Isi <strong>Alamat Email</strong> (wajib), <strong>NIP / NI PPPK</strong> (opsional, 18 digit angka agar pegawai bisa login memakai NIP), <strong>Nama Lengkap Pegawai</strong> (wajib), <strong>Unit Kerja / Instansi</strong>, dan <strong>Peran Akses</strong> (<em>Pengguna ASN</em> atau <em>Administrator</em>).</li>
+      <li>Kolom <strong>Kata Sandi Awal</strong> bersifat opsional:
+        <ul>
+          <li><strong>Dikosongkan (Direkomendasikan):</strong> Status akun menjadi <em>Menunggu Aktivasi Sandi</em>; pegawai membuat sendiri kata sandinya saat pertama kali membuka tab <em>Daftar / Aktivasi Akun</em>.</li>
+          <li><strong>Diisi (min. 8 karakter):</strong> Pegawai bisa langsung login menggunakan sandi awal tersebut lalu menggantinya sendiri.</li>
+        </ul>
+      </li>
+      <li>Klik <strong>Daftarkan Akun</strong>.</li>
+    </ol>
+
+    <h3>3.2 Pendaftaran Massal (Hingga 20 Pegawai Sekaligus)</h3>
+    <ol>
+      <li>Pilih tab <strong>Daftar Massal (Maks. 20)</strong>.</li>
+      <li>Tempelkan daftar pegawai dari Excel/Notepad dengan format 1 baris per pegawai:
+        <code>email@instansi.go.id, Nama Lengkap Pegawai, Unit Kerja, Catatan Opsional</code>
+      </li>
+      <li>Pilih peran untuk seluruh daftar, periksa pratinjau jumlah akun siap simpan, lalu klik <strong>Daftarkan Akun</strong>.</li>
+    </ol>
+
+    <h3>3.3 Edit Detail, Reset Sandi, Penonaktifan Akses &amp; Ekspor PDF</h3>
+    <ul>
+      <li><strong>Edit:</strong> Memperbarui Nama Lengkap, NIP, Unit Kerja, atau Catatan pegawai.</li>
+      <li><strong>Sandi (Reset Password):</strong> Mengatur ulang kata sandi pegawai yang lupa sandi (min. 8 karakter) dan otomatis memutus sesi lama.</li>
+      <li><strong>Nonaktifkan / Aktifkan:</strong> Menonaktifkan akses (<em>Revoke</em>) bagi pegawai mutasi/pensiun — seluruh token sesi aktif langsung terhapus di database.</li>
+      <li><strong>Jadikan Admin / Pengguna:</strong> Meningkatkan atau menurunkan peran (khusus non-Admin Utama).</li>
+      <li><strong>Unduh PDF Daftar Akun:</strong> Mencetak daftar akun lengkap dalam format <strong>PDF A4 Lanskap</strong> beserta stempel identitas pencetak.</li>
+    </ul>
+
+    <figure class="figure">
+      <img src="../screenshots/desktop-admin-akses.png" alt="Tampilan Panel Kelola Akses Administrator" />
+      <figcaption>Gambar 3. Panel Kelola Akses — Statistik akun, formulir pendaftaran satuan/massal, dan tabel kendali akses.</figcaption>
+    </figure>
+
+    <div class="page-break"></div>
+
+    <h2>4. Setting Visual Bobot SIMATA (Kustomisasi Instansi)</h2>
+    <p>Pada tab <strong>Kelola Akses</strong>, klik sub-tab <strong>Setting Visual Bobot SIMATA (v2.2.1)</strong> untuk menyesuaikan bobot simulasi instansi:</p>
+    <ol>
+      <li>Atur bobot komponen <strong>Sumbu Y (Kinerja)</strong> — default BKN: SKP 60%, Penghargaan 15%, Tim Strategis 15%, Umpan Balik 360° 10%.</li>
+      <li>Atur bobot komponen <strong>Sumbu X (Potensi &amp; Kompetensi)</strong> — default BKN: Kompetensi/SKJ 20%, Diklat 10%, Pengalaman 10%, Potensi CACT 25%, Pendidikan 10%, Kesesuaian Bidang 10%, Integritas 15%.</li>
+      <li>Sistem memvalidasi secara ketat di antarmuka maupun server bahwa <strong>Total Sumbu Y = 100%</strong> dan <strong>Total Sumbu X = 100%</strong>.</li>
+      <li>Klik <strong>Simpan Bobot</strong> agar langsung aktif bagi seluruh pengguna, atau klik <strong>Reset Standar BKN</strong> untuk kembali ke bobot resmi Kepka BKN No. 411/2025.</li>
+    </ol>
+
+    <figure class="figure">
+      <img src="../screenshots/desktop-admin-bobot.png" alt="Tampilan Setting Visual Bobot SIMATA" />
+      <figcaption>Gambar 4. Setting Visual Bobot SIMATA dengan indikator validasi mutlak 100% per sumbu.</figcaption>
+    </figure>
+
+    <h2>5. Kebijakan Portal Tertutup (Khusus Undangan Admin)</h2>
+    <div class="callout callout-emerald">
+      <strong>Praktik Terbaik Pemerintahan:</strong> Pastikan variabel <code>ALLOW_SELF_REGISTRATION</code> pada Vercel Environment Variables bernilai <code>false</code>. Dengan pengaturan ini, orang luar yang belum didaftarkan Admin OPD tidak dapat mendaftar sendiri, sedangkan seluruh pegawai yang email-nya sudah didaftarkan tetap dapat mengaktivasi kata sandi pertamanya secara mandiri.
+    </div>
+
+    <div class="doc-footer">
+      <span>Buku Panduan Super Admin &amp; Admin OPD · Lentera SIMATA v2.2.1</span>
+      <span>Halaman Cetak Resmi A4</span>
+    </div>
+  </main>
+</body>
+</html>

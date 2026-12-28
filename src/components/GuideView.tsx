@@ -14,6 +14,7 @@ import {
   type AsnPresetScenario,
 } from '../lib/simataEngine';
 import { NineBoxMatrix } from './NineBoxMatrix';
+import { VoiceGuidePlayer } from './VoiceGuidePlayer';
 
 interface GuideViewProps {
   onStartSimulator: () => void;
@@ -68,6 +69,9 @@ export const GuideView: React.FC<GuideViewProps> = ({ onStartSimulator, onLoadPr
           </div>
         </div>
       </section>
+
+      {/* Built-in Indonesian Voice Guide Reader */}
+      <VoiceGuidePlayer />
 
       {/* Two-Zone Interactive Sandbox Stage */}
       <section aria-labelledby="heading-eksplorasi-9box">

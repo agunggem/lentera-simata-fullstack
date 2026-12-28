@@ -47,10 +47,15 @@ function buildAccessStateFromUser(row: DbUserRow) {
   };
 }
 
+function isSelfRegistrationAllowed(): boolean {
+  return process.env.ALLOW_SELF_REGISTRATION !== 'false';
+}
+
 function sendAuthResponse(res: Response, row: DbUserRow, statusCode = 200) {
   const pub = toPublicUserPayload(row);
   res.status(statusCode).json({
     authenticated: true,
+    allowSelfRegistration: isSelfRegistrationAllowed(),
     user: {
       uid: pub.uid,
       email: pub.email,
@@ -73,13 +78,23 @@ export function createAuthRouter(db: AppDatabase): Router {
     asyncHandler(async (req, res) => {
       const authUser = await resolveAuthUser(req, db);
       if (!authUser) {
-        res.json({ authenticated: false, user: null, accessState: null });
+        res.json({
+          authenticated: false,
+          allowSelfRegistration: isSelfRegistrationAllowed(),
+          user: null,
+          accessState: null,
+        });
         return;
       }
       const row = await db.queryOne<DbUserRow>('SELECT * FROM users WHERE id = ?', [authUser.uid]);
       if (!row) {
         clearSessionCookie(res);
-        res.json({ authenticated: false, user: null, accessState: null });
+        res.json({
+          authenticated: false,
+          allowSelfRegistration: isSelfRegistrationAllowed(),
+          user: null,
+          accessState: null,
+        });
         return;
       }
       sendAuthResponse(res, row, 200);

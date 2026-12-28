@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spesifikasi Teknis &amp; Laporan Kesiapan SPBE — Lentera SIMATA v2.2.1</title>
+  <link rel="stylesheet" href="../assets/doc-styles.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-brand">Lentera SIMATA v2.2.1 · Spesifikasi Teknis &amp; Laporan Kesiapan SPBE</div>
+    <div class="toolbar-actions">
+      <button class="btn btn-gold" onclick="window.print()">Cetak / Simpan PDF (A4)</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="doc-header">
+      <p class="doc-kicker">Dokumen Teknis Pemerintahan · Referensi Diskominfo &amp; Tim Evaluasi SPBE</p>
+      <h1 class="doc-title">Spesifikasi Teknis &amp; Laporan Kesiapan SPBE Aplikasi Lentera SIMATA v2.2.1</h1>
+      <p class="doc-subtitle">Ringkasan Fungsional, Arsitektur Cloud Full-Stack, Skema Basis Data PostgreSQL, Kontrol Keamanan Siber, dan Kesiapan Operasional</p>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><span>Nama Sistem</span><strong>Lentera SIMATA v2.2.1 (Full-Stack)</strong></div>
+      <div class="meta-item"><span>Domain Produksi</span><strong>lentera-simata-fullstack.vercel.app</strong></div>
+      <div class="meta-item"><span>Repositori Kode</span><strong>github.com/agunggem/lentera-simata-fullstack</strong></div>
+      <div class="meta-item"><span>Status Pengujian</span><strong>31/31 Test Lulus · Produksi Aktif</strong></div>
+    </div>
+
+    <h2>1. Ringkasan Eksekutif &amp; Keselarasan SPBE (Perpres No. 95/2018)</h2>
+    <p><strong>Lentera SIMATA v2.2.1 Full-Stack</strong> adalah aplikasi web layanan administrasi pemerintahan di bidang <strong>Manajemen Kepegawaian &amp; Talenta ASN</strong>. Sistem ini dibangun menggunakan arsitektur modern <em>decoupled</em> berbasis API REST yang ringan, responsif lintas perangkat, portabel (mendukung deployment cloud Serverless Vercel maupun kontainer Docker on-premise), dan mematuhi prinsip keamanan informasi serta keterpaduan layanan SPBE.</p>
+
+    <h2>2. Tumpukan Teknologi (Technology Stack)</h2>
+    <table>
+      <thead>
+        <tr><th style="width:24%;">Lapisan Sistem</th><th style="width:32%;">Teknologi &amp; Versi</th><th style="width:44%;">Peran &amp; Keunggulan Teknis</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Frontend SPA</strong></td><td>React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide Icons</td><td>Antarmuka cepat, responsif desktop &amp; seluler, generator PDF vektor lokal (<code>jsPDF</code>), dan Pembaca Suara (<code>Web Speech API</code>).</td></tr>
+        <tr><td><strong>Backend REST API</strong></td><td>Node.js 22.5+/24/26 LTS, Express 4, <code>@vercel/functions</code></td><td>Serverless Function pada Vercel Fluid Compute (<code>api/index.ts</code>) serta bundel produksi mandiri <code>dist/server.mjs</code> untuk Docker/VPS.</td></tr>
+        <tr><td><strong>Basis Data Cloud</strong></td><td>Neon PostgreSQL (TLS + Connection Pooling via <code>pg.Pool</code>)</td><td>Penyimpanan relasional ACID permanen dengan <code>attachDatabasePool</code> dan fallback lokal <code>node:sqlite</code> (WAL mode) untuk uji/Docker.</td></tr>
+        <tr><td><strong>Integrasi AI (Opsional)</strong></td><td>Google Gemini API (<code>@google/genai</code>)</td><td>Inferensi sisi server ber-<em>grounding</em> ketat regulasi SIMATA BKN dengan skema output JSON tervalidasi.</td></tr>
+        <tr><td><strong>CI/CD &amp; Hosting</strong></td><td>GitHub → Vercel Auto-Deploy + Multi-Stage Docker</td><td>Penerapan berkelanjutan otomatis per commit pada branch <code>main</code>, disertai <code>Dockerfile</code> non-root &amp; <code>docker-compose.yml</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Diagram Arsitektur &amp; Pemisahan Hak Akses (RBAC)</h2>
+    <figure class="figure">
+      <img src="../visual/diagram-arsitektur-rbac.svg" alt="Arsitektur Full-Stack dan RBAC" />
+      <figcaption>Gambar 1. Arsitektur cloud end-to-end dan matriks pemisahan peran Admin Utama, Admin OPD, dan Pengguna ASN.</figcaption>
+    </figure>
+
+    <h2>4. Skema Basis Data Relasional (PostgreSQL)</h2>
+    <table>
+      <thead>
+        <tr><th style="width:22%;">Nama Tabel</th><th style="width:28%;">Kunci &amp; Indeks</th><th style="width:50%;">Fungsi &amp; Retensi Data</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>users</code></td><td>PK <code>id</code>, UNIQUE <code>email</code>, <code>email_hash</code> (SHA-256), <code>nip</code></td><td>Menyimpan akun terdaftar, hash sandi <code>scrypt</code>, peran (<code>admin</code>/<code>user</code>), status (<code>active</code>/<code>revoked</code>), dan penanda <code>is_super_admin</code>.</td></tr>
+        <tr><td><code>sessions</code></td><td>PK <code>id</code>, FK <code>user_id</code> (CASCADE), UNIQUE <code>token_hash</code>, IDX <code>expires_at_ms</code></td><td>Pencatatan sesi aktif JWT untuk mendukung pencabutan sesi seketika saat logout, reset sandi, atau <em>revoke</em> akun.</td></tr>
+        <tr><td><code>simulations</code></td><td>PK <code>id</code>, FK <code>owner_uid</code> (CASCADE), IDX <code>(owner_uid, updated_at_ms DESC)</code></td><td>Riwayat simulasi 9-Box privat per ASN beserta skor X/Y, snapshot input, checklist MyASN, dan ringkasan e-Kinerja.</td></tr>
+        <tr><td><code>user_drafts</code></td><td>PK/FK <code>user_id</code> (CASCADE)</td><td>Sinkronisasi draf aktif Simulator &amp; Asisten e-Kinerja lintas perangkat (dengan pembatasan ukuran payload).</td></tr>
+        <tr><td><code>app_settings</code></td><td>PK <code>setting_key</code></td><td>Konfigurasi global instansi termasuk bobot visual SIMATA (<code>weightConfig</code>) yang tercatat jejak pengubahnya.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h2>5. Matriks Keamanan Informasi (Kesiapan Audit Keamanan SPBE)</h2>
+    <table>
+      <thead>
+        <tr><th style="width:28%;">Domain Keamanan</th><th style="width:52%;">Implementasi Teknis pada Lentera SIMATA</th><th style="width:20%;">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Kriptografi Kata Sandi</strong></td><td>Hashing satu arah <code>crypto.scryptSync</code> (64-byte derived key) dengan salt acak 16-byte per akun &amp; perbandingan waktu konstan (<code>timingSafeEqual</code>).</td><td><span class="badge badge-green">TERPENUHI</span></td></tr>
+        <tr><td><strong>Manajemen Sesi</strong></td><td>Signed JWT HS256 dalam cookie <code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Secure</code> (otomatis di HTTPS Vercel), plus verifikasi baris sesi di PostgreSQL.</td><td><span class="badge badge-green">TERPENUHI</span></td></tr>
+        <tr><td><strong>Kontrol Akses (RBAC)</strong></td><td>Middleware server <code>requireAuth</code> &amp; <code>requireAdmin</code>, isolasi query kepemilikan <code>WHERE owner_uid = $1</code>, dan proteksi permanen Super Admin.</td><td><span class="badge badge-green">TERPENUHI</span></td></tr>
+        <tr><td><strong>Kebijakan Portal Tertutup</strong></td><td>Variabel <code>ALLOW_SELF_REGISTRATION=false</code> menutup pendaftaran publik sambil tetap membolehkan aktivasi akun pra-daftar Admin.</td><td><span class="badge badge-green">TERPENUHI</span></td></tr>
+        <tr><td><strong>Proteksi Brute-Force &amp; DoS</strong></td><td>Rate limiter autentikasi (25 percobaan/5 menit/IP), rate limiter AI (25 permintaan/menit/IP), batas body JSON 512 KB, dan validasi sanitasi seluruh input.</td><td><span class="badge badge-green">TERPENUHI</span></td></tr>
+        <tr><td><strong>HTTP Security Headers</strong></td><td><code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>x-powered-by</code> dinonaktifkan.</td><td><span class="badge badge-green">TERPENUHI</span></td></tr>
+        <tr><td><strong>Kerahasiaan Kredensial</strong></td><td><code>DATABASE_URL</code>, <code>JWT_SECRET</code>, <code>ADMIN_PASSWORD</code>, dan <code>GEMINI_API_KEY</code> terenkripsi di Environment Variables server; nol rahasia di bundle klien.</td><td><span class="badge badge-green">TERPENUHI</span></td></tr>
+        <tr><td><strong>Pemantauan &amp; Portabilitas</strong></td><td>Endpoint <code>GET /api/health</code> untuk pemantauan status server &amp; DB; tersedia <code>Dockerfile</code> + <code>docker-compose.yml</code> untuk migrasi ke PDN/VPS lokal kapan saja.</td><td><span class="badge badge-green">TERPENUHI</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Katalog Endpoint API Resmi</h2>
+    <ul>
+      <li><code>GET /api/health</code> — Pemeriksaan status layanan, dialek database (<code>postgres</code>/<code>sqlite</code>), dan konektivitas.</li>
+      <li><code>POST /api/auth/login</code>, <code>/register</code>, <code>/logout</code>, <code>/change-password</code>, <code>GET /api/auth/me</code> — Siklus hidup autentikasi &amp; sesi.</li>
+      <li><code>GET|POST /api/simulations</code>, <code>PUT|DELETE /api/simulations/:id</code>, <code>PATCH /api/simulations/:id/checklist</code> — Persistensi simulasi 9-Box privat.</li>
+      <li><code>GET|PUT /api/drafts</code> — Sinkronisasi draf ruang kerja Simulator &amp; e-Kinerja.</li>
+      <li><code>GET|POST /api/admin/users</code>, <code>POST /api/admin/users/batch</code>, <code>PATCH /api/admin/users/:emailHash/{status,role,password}</code>, <code>DELETE /api/admin/users/:emailHash</code> — Administrasi akun (khusus Administrator).</li>
+      <li><code>GET|PUT /api/settings/weights</code> — Konfigurasi bobot visual global (validasi mutlak Y=100% &amp; X=100%).</li>
+      <li><code>POST /api/talent-assistant</code> — Layanan Asisten Analisis AI Gemini terautentikasi.</li>
+    </ul>
+
+    <div class="doc-footer">
+      <span>Spesifikasi Teknis &amp; Kesiapan SPBE · Lentera SIMATA v2.2.1</span>
+      <span>Verifikasi: <code>npm run lint</code> &amp; <code>npm test</code> (31/31 Lulus)</span>
+    </div>
+  </main>
+</body>
+</html>

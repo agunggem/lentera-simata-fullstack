@@ -43,6 +43,7 @@ export interface RegisterSubmitPayload {
 
 interface AccessGateViewProps {
   mode: GateMode;
+  allowSelfRegistration?: boolean;
   userEmail?: string | null;
   userName?: string | null;
   errorMessage?: string | null;
@@ -59,6 +60,7 @@ type AuthFormTab = 'login' | 'register';
 
 export const AccessGateView: React.FC<AccessGateViewProps> = ({
   mode,
+  allowSelfRegistration = true,
   userEmail,
   userName,
   errorMessage,
@@ -235,7 +237,11 @@ export const AccessGateView: React.FC<AccessGateViewProps> = ({
                     }`}
                   >
                     <UserPlus className="w-3.5 h-3.5" />
-                    <span>Daftar / Aktivasi Akun</span>
+                    <span>
+                      {allowSelfRegistration
+                        ? 'Daftar / Aktivasi Akun'
+                        : 'Aktivasi Akun Terdaftar'}
+                    </span>
                   </button>
                 </div>
 
@@ -322,15 +328,27 @@ export const AccessGateView: React.FC<AccessGateViewProps> = ({
                         }}
                         className="text-xs font-medium text-[#0F2744] hover:text-[#8A6411] hover:underline underline-offset-4 cursor-pointer text-left sm:text-right"
                       >
-                        Belum punya akun atau baru didaftarkan Admin? Daftar / Aktivasi →
+                        {allowSelfRegistration
+                          ? 'Belum punya akun atau baru didaftarkan Admin? Daftar / Aktivasi →'
+                          : 'Baru didaftarkan oleh Admin OPD? Aktivasi Kata Sandi di sini →'}
                       </button>
                     </div>
                   </form>
                 ) : (
                   <form onSubmit={(e) => void handleRegisterSubmit(e)} className="space-y-4">
                     <div className="bg-amber-50/70 border border-amber-200/80 rounded-lg px-3.5 py-2.5 text-xs text-slate-700 leading-relaxed">
-                      Buat akun ASN baru atau <strong>aktivasi kata sandi pertama</strong> apabila
-                      alamat email Anda telah didaftarkan oleh Administrator.
+                      {allowSelfRegistration ? (
+                        <>
+                          Buat akun ASN baru atau <strong>aktivasi kata sandi pertama</strong>{' '}
+                          apabila alamat email Anda telah didaftarkan oleh Administrator.
+                        </>
+                      ) : (
+                        <>
+                          <strong>Mode Portal Tertutup:</strong> Pendaftaran mandiri ditutup oleh
+                          Administrator. Masukkan <strong>alamat email yang telah didaftarkan
+                          Admin OPD</strong> untuk membuat kata sandi pertama Anda.
+                        </>
+                      )}
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -472,7 +490,13 @@ export const AccessGateView: React.FC<AccessGateViewProps> = ({
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-[#0F2744] rounded-lg hover:bg-[#17375E] transition-colors cursor-pointer disabled:opacity-60"
                       >
                         <UserPlus className="w-4 h-4 text-[#EFE0B8]" />
-                        <span>{isSigningIn ? 'Mendaftarkan...' : 'Daftar & Masuk Portal'}</span>
+                        <span>
+                          {isSigningIn
+                            ? 'Memproses...'
+                            : allowSelfRegistration
+                              ? 'Daftar & Masuk Portal'
+                              : 'Aktivasi Sandi & Masuk'}
+                        </span>
                       </button>
 
                       <button

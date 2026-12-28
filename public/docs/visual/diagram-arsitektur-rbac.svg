@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-labelledby="title desc">
+  <title id="title">Diagram Arsitektur Full-Stack dan Hak Akses RBAC Lentera SIMATA v2.2.1</title>
+  <desc id="desc">Arsitektur cloud React Vite, Vercel Serverless Express REST API, Neon PostgreSQL, integrasi Gemini AI, serta matriks pemisahan hak akses RBAC Admin Utama, Administrator OPD, dan Pengguna ASN.</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .header-bg { fill: #0F2744; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #EFE0B8; }
+      .sec-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F2744; letter-spacing: 0.4px; }
+      .card-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0F2744; }
+      .card-title-white { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #475569; }
+      .body-light { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #E2E8F0; }
+      .mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; fill: #1E3A5F; }
+      .mono-light { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; fill: #EFE0B8; }
+      .panel { fill: #FFFFFF; stroke: #E2E8F0; stroke-width: 1.4; rx: 12; }
+      .box { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+      .box-navy { fill: #0F2744; stroke: #1F4A7D; stroke-width: 1.5; rx: 10; }
+      .box-gold { fill: #FDFBF4; stroke: #DFC684; stroke-width: 1.8; rx: 10; }
+      .box-teal { fill: #F0FDFA; stroke: #5EEAD4; stroke-width: 1.6; rx: 10; }
+      .box-indigo { fill: #EEF2FF; stroke: #A5B4FC; stroke-width: 1.6; rx: 10; }
+      .arrow { stroke: #1F4A7D; stroke-width: 2.2; fill: none; marker-end: url(#arr); }
+      .arrow-bi { stroke: #0F766E; stroke-width: 2; fill: none; marker-end: url(#arr-teal); }
+      .pill-gold { fill: #FDFBF4; stroke: #DFC684; stroke-width: 1; rx: 6; }
+      .pill-blue { fill: #EFF6FF; stroke: #BFDBFE; stroke-width: 1; rx: 6; }
+      .pill-green { fill: #ECFDF5; stroke: #A7F3D0; stroke-width: 1; rx: 6; }
+    </style>
+    <marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#1F4A7D" />
+    </marker>
+    <marker id="arr-teal" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#0F766E" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="820" class="bg" />
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1200" height="76" class="header-bg" />
+  <rect x="0" y="76" width="1200" height="4" fill="#B4861C" />
+  <text x="36" y="36" class="title">DIAGRAM ARSITEKTUR FULL-STACK &amp; HAK AKSES (RBAC) — LENTERA SIMATA v2.2.1</text>
+  <text x="36" y="58" class="subtitle">Keamanan Berlapis (HTTPS · scrypt · JWT HttpOnly Cookie · RBAC · Isolasi Data owner_uid) · Siap Audit SPBE</text>
+
+  <!-- TOP PANEL: Arsitektur Sistem -->
+  <rect x="28" y="98" width="1144" height="316" class="panel" />
+  <rect x="28" y="98" width="1144" height="30" rx="12" fill="#F1F5F9" />
+  <text x="46" y="118" class="sec-title">BAGIAN 1 — ARSITEKTUR CLOUD FULL-STACK &amp; ALIRAN DATA AMAN</text>
+
+  <!-- Layer 1: Client -->
+  <rect x="48" y="146" width="270" height="248" class="box" />
+  <rect x="48" y="146" width="270" height="36" rx="10" fill="#1F4A7D" />
+  <text x="64" y="169" class="card-title-white">1. Klien Browser (Desktop &amp; HP)</text>
+  <text x="64" y="204" class="body">• React 19 + Vite + Tailwind CSS v4</text>
+  <text x="64" y="224" class="body">• Mesin Hitung 9-Box &amp; e-Kinerja</text>
+  <text x="64" y="244" class="body">• Generator PDF Vektor A4 (jsPDF)</text>
+  <text x="64" y="264" class="body">• Pembaca Panduan Suara (Web Speech)</text>
+  <text x="64" y="284" class="body">• Cache Draf Lokal terisolasi per UID</text>
+  <rect x="62" y="302" width="242" height="76" class="pill-blue" />
+  <text x="74" y="322" class="card-title" font-size="11.5">Keamanan Sisi Klien:</text>
+  <text x="74" y="340" class="body">Tanpa API Key rahasia di bundle JS.</text>
+  <text x="74" y="356" class="body">Cookie sesi bersifat HttpOnly &amp; Secure</text>
+  <text x="74" y="371" class="body">(tidak dapat dibaca oleh JavaScript).</text>
+
+  <!-- Arrow Client -> Backend -->
+  <path d="M 318 262 L 376 262" class="arrow" />
+  <text x="323" y="252" class="mono">HTTPS + Cookie</text>
+
+  <!-- Layer 2: Vercel Express API -->
+  <rect x="378" y="146" width="388" height="248" class="box-navy" />
+  <text x="396" y="172" class="card-title-white">2. Vercel Serverless Express API (api/index.ts)</text>
+  <text x="396" y="192" class="mono-light">Node.js 24/26 LTS · Fluid Compute · Auto-Deploy GitHub</text>
+
+  <rect x="396" y="206" width="352" height="58" rx="8" fill="#17375E" stroke="#2A5385" />
+  <text x="410" y="226" class="card-title-white" font-size="12.5">Middleware Keamanan &amp; Otorisasi</text>
+  <text x="410" y="243" class="body-light">requireAuth() · requireAdmin() · Rate Limiter</text>
+  <text x="410" y="257" class="body-light">X-Frame-Options · X-Content-Type-Options · scrypt + JWT</text>
+
+  <rect x="396" y="274" width="170" height="106" rx="8" fill="#133054" stroke="#2A5385" />
+  <text x="408" y="294" class="mono-light">/api/auth/*</text>
+  <text x="408" y="311" class="body-light">Login, Aktivasi, Logout</text>
+  <text x="408" y="328" class="mono-light">/api/simulations/*</text>
+  <text x="408" y="345" class="body-light">CRUD Riwayat &amp; Checklist</text>
+  <text x="408" y="362" class="mono-light">/api/drafts</text>
+
+  <rect x="578" y="274" width="170" height="106" rx="8" fill="#133054" stroke="#2A5385" />
+  <text x="590" y="294" class="mono-light">/api/admin/*</text>
+  <text x="590" y="311" class="body-light">Users, Batch, Role, Sandi</text>
+  <text x="590" y="328" class="mono-light">/api/settings/weights</text>
+  <text x="590" y="345" class="body-light">Bobot 100% Y &amp; 100% X</text>
+  <text x="590" y="362" class="mono-light">/api/talent-assistant</text>
+
+  <!-- Arrows Backend -> DB & Gemini -->
+  <path d="M 766 226 L 826 226" class="arrow-bi" />
+  <text x="774" y="216" class="mono">TLS / Pool</text>
+  <path d="M 766 346 L 826 346" class="arrow" />
+  <text x="774" y="336" class="mono">API Key</text>
+
+  <!-- Layer 3A: Neon PostgreSQL -->
+  <rect x="828" y="146" width="324" height="148" class="box-teal" />
+  <text x="846" y="170" class="card-title" fill="#0F766E">3A. Neon PostgreSQL (Cloud Permanen)</text>
+  <text x="846" y="189" class="body">pg.Pool + attachDatabasePool (Fallback SQLite Lokal)</text>
+  <text x="846" y="211" class="mono">• users (email_hash SHA-256, nip, scrypt)</text>
+  <text x="846" y="229" class="mono">• sessions (token_hash, expires_at_ms)</text>
+  <text x="846" y="247" class="mono">• simulations (owner_uid FK, snapshot JSON)</text>
+  <text x="846" y="265" class="mono">• user_drafts &amp; app_settings (weightConfig)</text>
+  <text x="846" y="283" class="body">Isolasi ketat: seluruh query pengguna memakai WHERE owner_uid = $uid</text>
+
+  <!-- Layer 3B: Gemini AI -->
+  <rect x="828" y="308" width="324" height="86" class="box-indigo" />
+  <text x="846" y="332" class="card-title" fill="#3730A3">3B. Google Gemini API (Opsional)</text>
+  <text x="846" y="351" class="body">• Kunci GEMINI_API_KEY terenkripsi di Vercel</text>
+  <text x="846" y="368" class="body">• Grounding ketat Kepka BKN 411/2025 + JSON Schema</text>
+  <text x="846" y="384" class="body">• Hanya dapat dipanggil oleh akun aktif yang login</text>
+
+  <!-- BOTTOM PANEL: RBAC Matrix -->
+  <rect x="28" y="432" width="1144" height="362" class="panel" />
+  <rect x="28" y="432" width="1144" height="30" rx="12" fill="#F1F5F9" />
+  <text x="46" y="452" class="sec-title">BAGIAN 2 — PEMISAHAN HAK AKSES (RBAC) &amp; ISOLASI DATA ANTAR PENGGUNA</text>
+
+  <!-- Role 1: Admin Utama -->
+  <rect x="48" y="478" width="352" height="296" class="box-gold" />
+  <rect x="64" y="494" width="180" height="24" class="pill-gold" />
+  <text x="74" y="510" class="card-title" font-size="11.5" fill="#8A6411">LEVEL 1 · ADMIN UTAMA</text>
+  <text x="64" y="538" class="card-title">Super Admin Sistem</text>
+  <text x="64" y="556" class="mono">is_super_admin = 1 · role = 'admin'</text>
+  <text x="64" y="582" class="body">✓ Dilindungi permanen (tidak dapat dihapus,</text>
+  <text x="64" y="598" class="body">  dinonaktifkan, atau diturunkan perannya).</text>
+  <text x="64" y="620" class="body">✓ Menunjuk &amp; mencabut peran Admin OPD.</text>
+  <text x="64" y="642" class="body">✓ Mengelola seluruh daftar akun (satuan &amp; batch).</text>
+  <text x="64" y="664" class="body">✓ Mengubah konfigurasi Bobot Global SIMATA.</text>
+  <text x="64" y="686" class="body">✓ Menggunakan seluruh fitur Simulator, e-Kinerja,</text>
+  <text x="64" y="702" class="body">  Asisten AI, Riwayat pribadi, dan Cetak PDF.</text>
+  <text x="64" y="730" class="body" font-weight="700">Proteksi Tambahan:</text>
+  <text x="64" y="746" class="body">Sandi Admin Utama hanya bisa diubah oleh</text>
+  <text x="64" y="762" class="body">Admin Utama sendiri atau lewat env Vercel.</text>
+
+  <!-- Role 2: Admin OPD / Instansi -->
+  <rect x="424" y="478" width="352" height="296" class="box" />
+  <rect x="440" y="494" width="218" height="24" class="pill-blue" />
+  <text x="450" y="510" class="card-title" font-size="11.5" fill="#1D4ED8">LEVEL 2 · ADMINISTRATOR OPD</text>
+  <text x="440" y="538" class="card-title">Admin Pengelola Kepegawaian</text>
+  <text x="440" y="556" class="mono">is_super_admin = 0 · role = 'admin'</text>
+  <text x="440" y="582" class="body">✓ Pendaftaran akun pegawai satuan &amp; massal</text>
+  <text x="440" y="598" class="body">  (hingga 20 akun per proses) + cetak PDF daftar.</text>
+  <text x="440" y="620" class="body">✓ Edit nama, NIP, unit kerja, catatan, dan reset</text>
+  <text x="440" y="636" class="body">  kata sandi pegawai yang lupa sandi.</text>
+  <text x="440" y="658" class="body">✓ Menonaktifkan akses (revoked) → memutus</text>
+  <text x="440" y="674" class="body">  seluruh sesi login akun tersebut secara instan.</text>
+  <text x="440" y="696" class="body">✓ Mengatur Bobot Visual SIMATA (Y=100%, X=100%).</text>
+  <text x="440" y="724" class="body" fill="#B91C1C">✗ Tidak dapat mengubah/menghapus Admin Utama.</text>
+  <text x="440" y="744" class="body" fill="#B91C1C">✗ Tidak dapat mengintip riwayat simulasi privat</text>
+  <text x="440" y="760" class="body" fill="#B91C1C">  milik akun pegawai lain (isolasi owner_uid).</text>
+
+  <!-- Role 3: Pengguna ASN -->
+  <rect x="800" y="478" width="352" height="296" class="box" />
+  <rect x="816" y="494" width="186" height="24" class="pill-green" />
+  <text x="826" y="510" class="card-title" font-size="11.5" fill="#047857">LEVEL 3 · PENGGUNA ASN</text>
+  <text x="816" y="538" class="card-title">Pegawai ASN (PNS / PPPK)</text>
+  <text x="816" y="556" class="mono">is_super_admin = 0 · role = 'user'</text>
+  <text x="816" y="582" class="body">✓ Login aman memakai Email atau NIP 18 digit.</text>
+  <text x="816" y="604" class="body">✓ Akses penuh Panduan 9-Box (termasuk suara),</text>
+  <text x="816" y="620" class="body">  Simulator 4 Tahap, Skenario Target What-If.</text>
+  <text x="816" y="642" class="body">✓ Asisten e-Kinerja 3 Fase &amp; Asisten Analisis AI.</text>
+  <text x="816" y="664" class="body">✓ CRUD Riwayat simulasi &amp; draf milik sendiri,</text>
+  <text x="816" y="680" class="body">  serta ekspor PDF A4 &amp; JSON PRD.</text>
+  <text x="816" y="702" class="body">✓ Ubah kata sandi pribadi secara mandiri.</text>
+  <text x="816" y="728" class="body" fill="#B91C1C">✗ Ditolak (HTTP 403) pada semua endpoint</text>
+  <text x="816" y="744" class="body" fill="#B91C1C">  /api/admin/* dan ubah bobot global.</text>
+  <text x="816" y="760" class="body" fill="#B91C1C">✗ Isolasi data mutlak per owner_uid.</text>
+</svg>

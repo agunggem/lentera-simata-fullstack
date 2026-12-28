@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOP Penyelenggaraan Aplikasi Lentera SIMATA v2.2.1</title>
+  <link rel="stylesheet" href="../assets/doc-styles.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-brand">Lentera SIMATA v2.2.1 · Standar Operasional Prosedur (SOP)</div>
+    <div class="toolbar-actions">
+      <button class="btn btn-gold" onclick="window.print()">Cetak / Simpan PDF (A4)</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="doc-header">
+      <p class="doc-kicker">Standar Operasional Prosedur (SOP) Pemerintahan · Manajemen Talenta ASN</p>
+      <h1 class="doc-title">SOP Penyelenggaraan Portal Lentera SIMATA v2.2.1</h1>
+      <p class="doc-subtitle">Pengelolaan Akses Pengguna, Simulasi Pemetaan 9-Box Talenta ASN, Sinkronisasi e-Kinerja, dan Pelaporan Periodik Instansi</p>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><span>Nomor SOP</span><strong>SOP/SIMATA/01/2026</strong></div>
+      <div class="meta-item"><span>Tanggal Efektif</span><strong>28 Desember 2026</strong></div>
+      <div class="meta-item"><span>Versi Aplikasi</span><strong>Lentera SIMATA v2.2.1 Full-Stack</strong></div>
+      <div class="meta-item"><span>Unit Penanggung Jawab</span><strong>BKD / BKPSDM / Biro SDM &amp; Diskominfo</strong></div>
+    </div>
+
+    <h2>1. Dasar Hukum &amp; Acuan Regulasi</h2>
+    <ol>
+      <li>Undang-Undang Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara.</li>
+      <li>Peraturan Presiden Nomor 95 Tahun 2018 tentang Sistem Pemerintahan Berbasis Elektronik (SPBE).</li>
+      <li>Peraturan Pemerintah Nomor 94 Tahun 2021 tentang Disiplin Pegawai Negeri Sipil.</li>
+      <li>PermenPANRB Nomor 3 Tahun 2020 tentang Manajemen Talenta Aparatur Sipil Negara.</li>
+      <li>PermenPANRB Nomor 6 Tahun 2022 tentang Pengelolaan Kinerja Pegawai Aparatur Sipil Negara.</li>
+      <li>PermenPANRB Nomor 20 Tahun 2025 tentang Pembaruan Kerangka Manajemen Talenta Instansi.</li>
+      <li>Keputusan Kepala BKN Nomor 411 Tahun 2025 tentang Pedoman Pemetaan Talenta 9-Box SIMATA BKN (efektif 1 Januari 2026).</li>
+      <li>Peraturan BKN Nomor 2 Tahun 2026 tentang Penyelenggaraan Evaluasi e-Kinerja dan Tata Cara Keberatan (Pasal 12).</li>
+    </ol>
+
+    <h2>2. Tujuan &amp; Ruang Lingkup</h2>
+    <p>SOP ini menjadi pedoman baku bagi <strong>Admin Utama (Super Admin)</strong>, <strong>Administrator OPD/Pengelola Kepegawaian</strong>, dan <strong>Pegawai ASN (PNS/PPPK)</strong> dalam mengoperasikan aplikasi <strong>Lentera SIMATA v2.2.1 Full-Stack</strong> secara tertib, aman, dan akuntabel untuk keperluan edukasi, simulasi pemetaan 9-Box, persiapan e-Kinerja, dan pemutakhiran data MyASN/SIASN.</p>
+    <div class="callout callout-gold">
+      <strong>Batasan Hukum:</strong> Lentera SIMATA berfungsi sebagai alat bantu simulasi, kalibrasi, dan persiapan mandiri/instansi. Penetapan resmi kotak talenta dan Kelompok Rencana Suksesi tetap mengacu pada SIMATA BKN dan Pejabat Pembina Kepegawaian (PPK).
+    </div>
+
+    <h2>3. Pelaksana &amp; Kualifikasi</h2>
+    <ul>
+      <li><strong>Super Admin (Admin Utama BKD/BKPSDM):</strong> Memegang kendali tertinggi portal, menunjuk Administrator OPD, menjaga kebijakan keamanan akses (`ALLOW_SELF_REGISTRATION=false`), serta menetapkan standar bobot simulasi instansi.</li>
+      <li><strong>Administrator OPD / Kasubbag Umum &amp; Kepegawaian:</strong> Mendaftarkan daftar email/NIP pegawai unit kerja, melakukan reset sandi bagi pegawai yang terkendala, menonaktifkan akses pegawai mutasi/pensiun, dan mencetak rekap daftar akun.</li>
+      <li><strong>Pegawai ASN (PNS &amp; PPPK):</strong> Mengaktivasi kata sandi akun, mengisi simulasi 9-Box dan Asisten e-Kinerja secara jujur sesuai data MyASN/SIASN, menyimpan riwayat periodik, dan menyusun tindak lanjut IDP 70:20:10.</li>
+      <li><strong>Tim TI / Diskominfo:</strong> Memastikan ketersediaan layanan cloud (Vercel + Neon PostgreSQL), rotasi berkala `JWT_SECRET` &amp; `GEMINI_API_KEY`, serta cadangan (backup) database periodik.</li>
+    </ul>
+
+    <h2>4. Prosedur Operasional Baku (Matriks Langkah Kerja)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:40px;">No</th>
+          <th style="width:28%;">Tahapan Kegiatan</th>
+          <th style="width:16%;">Pelaksana</th>
+          <th style="width:18%;">Kelengkapan</th>
+          <th style="width:12%;">Waktu</th>
+          <th style="width:20%;">Luaran (Output)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Persiapan &amp; Penunjukan Admin OPD:</strong> Super Admin login ke portal, mendaftarkan akun Administrator OPD melalui tab <em>Kelola Akses</em>, serta memverifikasi bobot standar BKN (100% Y / 100% X).</td>
+          <td>Super Admin (BKD/BKPSDM)</td>
+          <td>SK/Daftar Admin OPD, email dinas/aktif</td>
+          <td>15 menit</td>
+          <td>Akun Admin OPD aktif &amp; Bobot SIMATA tersimpan</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Pendaftaran Pegawai ASN:</strong> Admin OPD mendaftarkan pegawai satuan atau massal (hingga 20 baris/proses) beserta NIP dan Unit Kerja.</td>
+          <td>Admin OPD</td>
+          <td>Daftar Email, Nama Lengkap, NIP, Unit Kerja</td>
+          <td>10 menit / 20 ASN</td>
+          <td>Akun berstatus <em>Aktif · Menunggu Aktivasi Sandi</em></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Aktivasi Kata Sandi Mandiri:</strong> Pegawai ASN membuka portal, memilih tab <em>Daftar / Aktivasi Akun</em>, memasukkan email terdaftar, dan membuat kata sandi minimal 8 karakter.</td>
+          <td>Pegawai ASN</td>
+          <td>Email terdaftar &amp; perangkat browser</td>
+          <td>2 menit</td>
+          <td>Sesi login aman aktif (JWT HttpOnly Cookie)</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Pengisian Simulasi 9-Box &amp; Validasi SIASN:</strong> ASN melengkapi profil 4 tahap (Sumbu Y &amp; X), memeriksa validasi masa berlaku 5 tahun, Mode Nilai Dasar/Spesifik, serta menandai Checklist MyASN (7 item).</td>
+          <td>Pegawai ASN</td>
+          <td>Data SKP, JP Diklat, SK Tim, CACT/Asesmen</td>
+          <td>15–20 menit</td>
+          <td>Posisi Kotak 1–9, skor X/Y, dan rencana target What-If</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Pendampingan e-Kinerja 3 Fase &amp; Analisis AI:</strong> ASN melakukan Audit 1-Baris RHK, mencatat indeks bukti dukung sah, menyinkronkan predikat ke Sumbu Y, dan (opsional) berkonsultasi pada Asisten Analisis AI.</td>
+          <td>Pegawai ASN</td>
+          <td>Draf SKP / RHK &amp; bukti dukung periode aktif</td>
+          <td>15 menit</td>
+          <td>Ringkasan e-Kinerja teraudit &amp; rekomendasi IDP 70:20:10</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Penyimpanan Riwayat &amp; Ekspor Laporan PDF A4:</strong> ASN menyimpan sesi ke database cloud dan mengunduh PDF Vektor A4 untuk bahan dialog kinerja bersama atasan langsung.</td>
+          <td>Pegawai ASN</td>
+          <td>Hasil simulasi lengkap</td>
+          <td>2 menit</td>
+          <td>Rekaman riwayat di PostgreSQL &amp; berkas PDF A4</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Audit Akses &amp; Pencabutan Akun Berkala:</strong> Setiap bulan/saat terjadi mutasi/pensiun, Admin OPD menonaktifkan (<em>Revoke</em>) akun pegawai yang tidak lagi bertugas dan mencetak PDF Daftar Akun.</td>
+          <td>Admin OPD &amp; Super Admin</td>
+          <td>Daftar mutasi/pensiun kepegawaian</td>
+          <td>15 menit / bulan</td>
+          <td>Sesi nonaktif terputus instan &amp; PDF Laporan Daftar Akun</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Pengendalian Keamanan &amp; Penanganan Insiden</h2>
+    <ul>
+      <li><strong>Kebijakan Akses Tertutup:</strong> Dalam operasional resmi instansi, variabel <code>ALLOW_SELF_REGISTRATION</code> wajib disetel <code>false</code> sehingga hanya akun yang didaftarkan Admin yang dapat mengaktivasi kata sandi.</li>
+      <li><strong>Pencabutan Akses Instan:</strong> Mengubah status akun menjadi <em>Nonaktif</em> pada panel Kelola Akses secara otomatis menghapus seluruh token sesi akun tersebut di tabel <code>sessions</code> PostgreSQL.</li>
+      <li><strong>Pemeliharaan &amp; Backup:</strong> Tim TI/Diskominfo melakukan pengecekan endpoint <code>/api/health</code> secara berkala dan memanfaatkan fitur <em>Point-in-Time Recovery / Branch Snapshot</em> pada Neon PostgreSQL.</li>
+    </ul>
+
+    <div class="doc-footer">
+      <span>SOP/SIMATA/01/2026 · Lentera SIMATA v2.2.1 Full-Stack</span>
+      <span>Disiapkan untuk Implementasi Manajemen Talenta ASN &amp; SPBE</span>
+    </div>
+  </main>
+</body>
+</html>

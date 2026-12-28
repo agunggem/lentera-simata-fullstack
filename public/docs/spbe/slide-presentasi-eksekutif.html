@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide Presentasi Eksekutif — Lentera SIMATA v2.2.1 Full-Stack</title>
+  <style>
+    :root { --navy: #0F2744; --navy2: #1A3B63; --gold: #B4861C; --gold-soft: #FDFBF4; --gold-light: #EFE0B8; --slate: #475569; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, Arial, sans-serif; background: #0B192C; color: #0F172A; }
+    .deck-bar { position: fixed; top: 0; left: 0; right: 0; height: 52px; background: rgba(15,39,68,0.96); border-bottom: 2px solid var(--gold); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 100; }
+    .deck-bar .brand { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+    .deck-bar .controls { display: flex; align-items: center; gap: 8px; }
+    .btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: rgba(255,255,255,0.22); }
+    .btn-gold { background: var(--gold); border-color: var(--gold); }
+    .btn-gold:hover { background: #9B7317; }
+    .stage { padding: 72px 24px 36px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+    .slide { width: 100%; max-width: 1080px; aspect-ratio: 16 / 9; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.35); display: flex; flex-direction: column; position: relative; }
+    .slide-cover { background: linear-gradient(135deg, #0F2744 0%, #17375E 60%, #0B1D33 100%); color: #fff; justify-content: center; padding: 54px 64px; }
+    .slide-cover .kicker { color: var(--gold-light); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+    .slide-cover h1 { font-size: 42px; line-height: 1.15; margin: 0 0 14px; }
+    .slide-cover p { font-size: 18px; color: #CBD5E1; max-width: 740px; line-height: 1.5; margin: 0 0 28px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill { padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,0.1); border: 1px solid rgba(239,224,184,0.4); color: var(--gold-light); }
+    .slide-head { background: var(--navy); color: #fff; padding: 18px 34px; border-bottom: 4px solid var(--gold); display: flex; justify-content: space-between; align-items: center; }
+    .slide-head h2 { margin: 0; font-size: 21px; }
+    .slide-head span { font-size: 12px; color: var(--gold-light); font-weight: 600; }
+    .slide-body { flex: 1; padding: 26px 36px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+    .slide-foot { padding: 10px 34px; border-top: 1px solid #E2E8F0; background: #F8FAFC; display: flex; justify-content: space-between; font-size: 11px; color: #64748B; }
+    .cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tile { border: 1px solid #CBD5E1; border-radius: 10px; padding: 16px 18px; background: #fff; }
+    .tile-gold { background: var(--gold-soft); border-color: #DFC684; }
+    .tile-navy { background: var(--navy); color: #fff; border-color: var(--navy2); }
+    .tile h3 { margin: 0 0 8px; font-size: 15px; color: var(--navy); }
+    .tile-navy h3 { color: var(--gold-light); }
+    .tile p, .tile li { font-size: 13px; color: #334155; line-height: 1.5; margin: 0 0 5px; }
+    .tile-navy p, .tile-navy li { color: #E2E8F0; }
+    .kpi { font-size: 30px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .kpi-gold { color: #8A6411; }
+    .matrix-9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .m-cell { border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px; text-align: center; font-size: 12px; background: #F8FAFC; }
+    .m-tp { background: #FDFBF4; border: 2px solid #B4861C; }
+    .m-cell strong { display: block; color: var(--navy); font-size: 13.5px; }
+    .img-fit { width: 100%; max-height: 360px; object-fit: contain; border: 1px solid #E2E8F0; border-radius: 10px; }
+    body.present-mode .stage { padding: 62px 16px 16px; }
+    body.present-mode .slide { display: none; }
+    body.present-mode .slide.active { display: flex; }
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      body { background: #fff; }
+      .deck-bar { display: none !important; }
+      .stage { padding: 0; gap: 0; }
+      .slide { display: flex !important; max-width: none; width: 297mm; height: 210mm; aspect-ratio: auto; border-radius: 0; box-shadow: none; page-break-after: always; break-after: page; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-bar">
+    <div class="brand">
+      <span>LENTERA SIMATA v2.2.1</span>
+      <span style="opacity:.75; font-weight:400;">Paparan Eksekutif Pimpinan Daerah / OPD</span>
+    </div>
+    <div class="controls">
+      <button class="btn" onclick="prevSlide()">← Sebelumnya</button>
+      <span id="counter" style="font-size:12px; font-family:Consolas,monospace;">Slide 1 / 8</span>
+      <button class="btn" onclick="nextSlide()">Berikutnya →</button>
+      <button class="btn" id="mode-btn" onclick="toggleMode()">Mode Semua Slide</button>
+      <button class="btn btn-gold" onclick="window.print()">Ekspor PDF (16:9)</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover active">
+      <div class="kicker">Transformasi Digital Manajemen Talenta ASN · SPBE Ready</div>
+      <h1>LENTERA SIMATA v2.2.1<br/><span style="color:#EFE0B8;">Full-Stack Edition</span></h1>
+      <p>Portal Panduan, Simulasi Pemetaan 9-Box Manajemen Talenta ASN, Asisten e-Kinerja 3 Fase, dan Asisten Analisis AI berbasis Cloud Permanen &amp; Autentikasi Mandiri Instansi.</p>
+      <div class="pill-row">
+        <span class="pill">Kepka BKN No. 411/2025</span>
+        <span class="pill">PermenPANRB No. 6/2022 &amp; 20/2025</span>
+        <span class="pill">PerBKN No. 2/2026</span>
+        <span class="pill">Vercel + Neon PostgreSQL</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: URGENSI & TANTANGAN -->
+    <section class="slide">
+      <div class="slide-head"><h2>1. Latar Belakang &amp; Tantangan Penerapan SIMATA BKN</h2><span>Konteks Strategis</span></div>
+      <div class="slide-body">
+        <div class="cols-3">
+          <div class="tile">
+            <h3>Pemahaman Pegawai Belum Merata</h3>
+            <p>Banyak ASN belum memahami secara utuh rumus bobot 50% Kinerja (Sumbu Y) &amp; 50% Potensial (Sumbu X), ambang batas 60/80, serta syarat masuk <em>Talent Pool</em> (Kotak 7–9).</p>
+          </div>
+          <div class="tile">
+            <h3>Kesenjangan Data MyASN / SIASN</h3>
+            <p>Pejabat senior berisiko terlempar ke Kotak 1 (<em>Anomali SIASN</em>) akibat riwayat jabatan, diklat 3 tahun, atau penghargaan aktif 5 tahun belum terpadankan di MyASN.</p>
+          </div>
+          <div class="tile tile-gold">
+            <h3>Solusi: Lentera SIMATA v2.2.1</h3>
+            <p>Memberikan ruang simulasi mandiri yang akurat, transparan, terhubung dengan <strong>e-Kinerja 3 Fase</strong>, serta dikelola penuh oleh <strong>BKD/BKPSDM &amp; Admin OPD</strong>.</p>
+          </div>
+        </div>
+        <div class="tile tile-navy">
+          <h3>Dampak Langsung bagi Pimpinan Daerah (Bupati / Sekda / Kepala OPD)</h3>
+          <p>Mempercepat kesiapan instansi meraih persetujuan Manajemen Talenta BKN — sehingga pengisian jabatan strategis dari <strong>Kelompok Rencana Suksesi (Kotak 7, 8, 9)</strong> dapat berjalan objektif, akuntabel, dan berbasis merit.</p>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Lentera SIMATA v2.2.1 Full-Stack</span><span>2 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 3: MATRIKS 9-BOX RESMI -->
+    <section class="slide">
+      <div class="slide-head"><h2>2. Keselarasan Penuh dengan Kepka BKN No. 411 Tahun 2025</h2><span>Kerangka 9-Box &amp; Suksesi</span></div>
+      <div class="slide-body">
+        <div class="cols-2">
+          <div>
+            <div class="matrix-9">
+              <div class="m-cell"><strong>Kotak 6</strong>Y ≥ 80 · X &lt; 60<br/>Kinerja Tinggi</div>
+              <div class="m-cell m-tp"><strong>Kotak 8 ★</strong>Y ≥ 80 · X 60–&lt;80<br/>Talent Pool (IDP)</div>
+              <div class="m-cell m-tp"><strong>Kotak 9 ★★</strong>Y ≥ 80 · X ≥ 80<br/>Retensi / Ready to Use</div>
+              <div class="m-cell"><strong>Kotak 3</strong>Y 60–&lt;80 · X &lt; 60<br/>Bina Kompetensi</div>
+              <div class="m-cell"><strong>Kotak 5</strong>Y 60–&lt;80 · X 60–&lt;80<br/>Tulang Punggung</div>
+              <div class="m-cell m-tp"><strong>Kotak 7 ★</strong>Y 60–&lt;80 · X ≥ 80<br/>Talent Pool (IDP)</div>
+              <div class="m-cell"><strong>Kotak 1</strong>Y &lt; 60 · X &lt; 60<br/>Cek Anomali SIASN</div>
+              <div class="m-cell"><strong>Kotak 2</strong>Y &lt; 60 · X 60–&lt;80<br/>Intervensi Kinerja</div>
+              <div class="m-cell"><strong>Kotak 4</strong>Y &lt; 60 · X ≥ 80<br/>Dorong Output SKP</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="tile tile-gold">
+              <h3>Strategi Suksesi Otomatis</h3>
+              <ul>
+                <li><strong>Kotak 9 (Retensi Talenta):</strong> Siap ditempatkan langsung pada jabatan target strategis.</li>
+                <li><strong>Kotak 7 &amp; 8 (Pengembangan):</strong> Akselerasi melalui <strong>IDP 70:20:10</strong>.</li>
+                <li><strong>Pejabat Senior di Kotak 1:</strong> Peringatan otomatis <em>Anomali Data SIASN</em>.</li>
+              </ul>
+            </div>
+            <div class="tile">
+              <h3>5 Modul Cerdas v2.2.1</h3>
+              <p>Toggle Nilai Dasar vs Pemetaan Spesifik (100/50) · Validasi Masa Berlaku 5 Tahun · Literasi Digital 1–5 &amp; Radar RIASEC · Setting Bobot 100% Admin · Asisten AI Anti-Halusinasi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Lentera SIMATA v2.2.1 Full-Stack</span><span>3 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 4: FITUR UNGGULAN END-TO-END -->
+    <section class="slide">
+      <div class="slide-head"><h2>3. Ekosistem Fitur Terpadu dalam Satu Portal</h2><span>Fungsionalitas Utama</span></div>
+      <div class="slide-body">
+        <div class="cols-4">
+          <div class="tile">
+            <div class="kpi">4</div>
+            <h3>Tahap Simulator &amp; What-If</h3>
+            <p>Mode Resmi BKN &amp; Estimasi Mandiri, proyeksi titik ganda, serta kalkulator jalur tercepat ke Kotak 7–9.</p>
+          </div>
+          <div class="tile">
+            <div class="kpi kpi-gold">3</div>
+            <h3>Fase Asisten e-Kinerja</h3>
+            <p>Audit 1-Baris RHK, log FWA/SRIKANDI, indeks bukti sah, keberatan Pasal 12 (maks. 1x), &amp; sinkron Sumbu Y.</p>
+          </div>
+          <div class="tile">
+            <div class="kpi">AI</div>
+            <h3>Asisten Analisis Gemini</h3>
+            <p>Tanya-jawab <em>What-If</em> tergrounding regulasi resmi + output JSON PRD siap integrasi.</p>
+          </div>
+          <div class="tile tile-gold">
+            <div class="kpi kpi-gold">A4</div>
+            <h3>Laporan PDF Vektor</h3>
+            <p>Cetak otomatis Matriks 9-Box, IDP 70:20:10, Profiling ProASN, &amp; Lampiran e-Kinerja 5D–5F.</p>
+          </div>
+        </div>
+        <div class="tile">
+          <h3>Inklusif &amp; Ramah OPD</h3>
+          <p>Dilengkapi <strong>Halaman Bantuan Terintegrasi</strong>, <strong>Pembaca Panduan Berbasis Suara (TTS Bahasa Indonesia)</strong>, serta tampilan responsif untuk Desktop maupun Ponsel tanpa instalasi aplikasi tambahan.</p>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Lentera SIMATA v2.2.1 Full-Stack</span><span>4 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 5: ARSITEKTUR & KEAMANAN SPBE -->
+    <section class="slide">
+      <div class="slide-head"><h2>4. Arsitektur Cloud Full-Stack &amp; Keamanan Data (SPBE)</h2><span>Kesiapan Teknis Diskominfo</span></div>
+      <div class="slide-body">
+        <img src="../visual/diagram-arsitektur-rbac.svg" alt="Diagram Arsitektur dan RBAC" class="img-fit" />
+      </div>
+      <div class="slide-foot"><span>Lentera SIMATA v2.2.1 Full-Stack</span><span>5 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 6: KENDALI AKSES ADMINISTRATOR -->
+    <section class="slide">
+      <div class="slide-head"><h2>5. Tata Kelola Akses Tertutup &amp; Kendali Penuh Instansi</h2><span>Tata Kelola BKD / OPD</span></div>
+      <div class="slide-body">
+        <div class="cols-2">
+          <div class="tile">
+            <h3>Portal Tertutup Berbasis Allowlist</h3>
+            <ul>
+              <li>Mode <code>ALLOW_SELF_REGISTRATION=false</code> menjamin hanya ASN yang didaftarkan Admin yang dapat mengaktivasi akun.</li>
+              <li>Pendaftaran massal hingga <strong>20 pegawai/proses</strong> dengan validasi duplikasi otomatis.</li>
+              <li>Pencabutan akses (<em>Revoke</em>) langsung memutus seluruh sesi login pegawai mutasi/pensiun.</li>
+              <li>Akun <strong>Admin Utama</strong> dilindungi permanen di level logika server &amp; database.</li>
+            </ul>
+          </div>
+          <div class="tile tile-gold">
+            <h3>Keamanan Siber &amp; Privasi Data</h3>
+            <ul>
+              <li>Kata sandi dienkripsi dengan algoritma <strong>scrypt + salt acak</strong> (standar OWASP).</li>
+              <li>Sesi menggunakan <strong>JWT HttpOnly Secure Cookie</strong> (tahan serangan XSS).</li>
+              <li>Isolasi data ketat berbasis <code>owner_uid</code> di Neon PostgreSQL — pegawai tidak dapat melihat simulasi pegawai lain.</li>
+              <li>Kunci <code>GEMINI_API_KEY</code> disimpan terenkripsi hanya di server (tidak pernah bocor ke browser).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Lentera SIMATA v2.2.1 Full-Stack</span><span>6 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 7: ROADMAP PENERAPAN -->
+    <section class="slide">
+      <div class="slide-head"><h2>6. Peta Jalan Penerapan &amp; Sosialisasi Lintas OPD</h2><span>Rencana Implementasi</span></div>
+      <div class="slide-body">
+        <div class="cols-4">
+          <div class="tile tile-navy">
+            <h3>Minggu 1 · Persiapan</h3>
+            <p>Uji Terima (UAT) bersama BKD &amp; Diskominfo, penetapan Admin OPD, dan verifikasi bobot standar BKN.</p>
+          </div>
+          <div class="tile">
+            <h3>Minggu 2 · Pendaftaran</h3>
+            <p>Impor massal akun ASN per OPD, distribusi <strong>Lembar Saku 1 Halaman</strong> &amp; <strong>Poster Sosialisasi</strong>.</p>
+          </div>
+          <div class="tile">
+            <h3>Minggu 3 · Bimtek OPD</h3>
+            <p>Simulasi mandiri 9-Box, Audit 1-Baris RHK e-Kinerja, dan pemutakhiran 7 item Checklist MyASN/SIASN.</p>
+          </div>
+          <div class="tile tile-gold">
+            <h3>Bulan 2+ · Evaluasi</h3>
+            <p>Pemantauan periodik riwayat per triwulan, dialog kinerja atasan–bawahan berbasis PDF A4, &amp; audit akses bulanan.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span>Lentera SIMATA v2.2.1 Full-Stack</span><span>7 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 8: PENUTUP -->
+    <section class="slide slide-cover">
+      <div class="kicker">Siap Diterapkan di Seluruh Perangkat Daerah</div>
+      <h1>Terima Kasih</h1>
+      <p>Portal <strong>Lentera SIMATA v2.2.1 Full-Stack</strong> telah aktif, teruji otomatis (31/31 test lulus), dan siap mendukung akselerasi Sistem Merit serta SPBE di lingkungan Pemerintah Daerah.</p>
+      <div class="pill-row">
+        <span class="pill">Portal: lentera-simata-fullstack.vercel.app</span>
+        <span class="pill">Dokumen Lengkap: SOP · Manual · SPBE · UAT</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    let presentMode = true;
+    document.body.classList.add('present-mode');
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('counter').textContent = `Slide ${idx + 1} / ${slides.length}`;
+    }
+    function nextSlide() { idx = (idx + 1) % slides.length; render(); }
+    function prevSlide() { idx = (idx - 1 + slides.length) % slides.length; render(); }
+    function toggleMode() {
+      presentMode = !presentMode;
+      document.body.classList.toggle('present-mode', presentMode);
+      document.getElementById('mode-btn').textContent = presentMode ? 'Mode Semua Slide' : 'Mode Presentasi';
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+    render();
+  </script>
+</body>
+</html>

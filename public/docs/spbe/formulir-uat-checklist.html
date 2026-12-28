@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Uji Terima (UAT Checklist) — Lentera SIMATA v2.2.1</title>
+  <link rel="stylesheet" href="../assets/doc-styles.css" />
+  <style>
+    .uat-input { width: 100%; border: none; border-bottom: 1px dashed #94A3B8; font-size: 13px; padding: 3px 2px; background: transparent; color: #0F2744; font-weight: 600; }
+    .uat-select { padding: 4px 6px; border-radius: 6px; border: 1px solid #CBD5E1; font-size: 12px; font-weight: 600; }
+    .uat-note { width: 100%; border: 1px solid #E2E8F0; border-radius: 5px; padding: 4px 6px; font-size: 11.5px; }
+    .sig-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; margin-top: 28px; text-align: center; }
+    .sig-box { border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px; }
+    .sig-space { height: 64px; }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-brand">Lentera SIMATA v2.2.1 · Formulir Uji Terima (UAT Checklist)</div>
+    <div class="toolbar-actions">
+      <a class="btn btn-outline" href="formulir-uat-checklist.csv" download>Unduh CSV (Excel)</a>
+      <button class="btn btn-gold" onclick="window.print()">Cetak Berita Acara PDF (A4)</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="doc-header">
+      <p class="doc-kicker">Lampiran Berita Acara Pengujian Sistem · User Acceptance Testing (UAT)</p>
+      <h1 class="doc-title">Formulir Uji Terima (UAT Checklist) Aplikasi Lentera SIMATA v2.2.1</h1>
+      <p class="doc-subtitle">Pengujian Fungsional, Keamanan Akses, Persistensi Database Cloud, dan Keluaran Cetak Sebelum Penerapan Resmi</p>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><span>Nama Penguji</span><input class="uat-input" placeholder="Isi nama pejabat/staf penguji..." /></div>
+      <div class="meta-item"><span>NIP / Jabatan</span><input class="uat-input" placeholder="Isi NIP &amp; jabatan..." /></div>
+      <div class="meta-item"><span>Instansi / OPD</span><input class="uat-input" placeholder="Mis. BKD / Diskominfo..." /></div>
+      <div class="meta-item"><span>Tanggal Pengujian</span><input class="uat-input" type="date" value="2026-12-28" /></div>
+    </div>
+
+    <div class="callout callout-emerald" id="uat-summary">
+      <strong>Ringkasan Hasil UAT:</strong> <span id="pass-count">0</span> / <span id="total-count">16</span> skenario Lulus (<span id="pass-pct">0%</span>). Pilih status pada setiap baris pengujian di bawah ini.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:62px;">Kode</th>
+          <th style="width:18%;">Modul</th>
+          <th style="width:32%;">Skenario Pengujian</th>
+          <th style="width:24%;">Hasil yang Diharapkan</th>
+          <th style="width:105px;">Status</th>
+          <th style="width:14%;">Catatan</th>
+        </tr>
+      </thead>
+      <tbody id="uat-body"></tbody>
+    </table>
+
+    <div class="sig-grid">
+      <div class="sig-box">
+        <p style="margin:0; font-size:12px;">Diperiksa &amp; Diuji Oleh,</p>
+        <p style="margin:2px 0 0; font-weight:700; color:#0F2744;">Tim Penguji BKD / OPD / Diskominfo</p>
+        <div class="sig-space"></div>
+        <p style="margin:0; border-top:1px solid #94A3B8; padding-top:6px; font-size:12px;">Nama &amp; NIP</p>
+      </div>
+      <div class="sig-box">
+        <p style="margin:0; font-size:12px;">Mengetahui / Menyetujui,</p>
+        <p style="margin:2px 0 0; font-weight:700; color:#0F2744;">Pejabat Penanggung Jawab Aplikasi</p>
+        <div class="sig-space"></div>
+        <p style="margin:0; border-top:1px solid #94A3B8; padding-top:6px; font-size:12px;">Nama &amp; NIP</p>
+      </div>
+    </div>
+
+    <div class="doc-footer">
+      <span>Formulir UAT · Lentera SIMATA v2.2.1 Full-Stack</span>
+      <span>Tersedia versi spreadsheet: <code>formulir-uat-checklist.csv</code></span>
+    </div>
+  </main>
+
+  <script>
+    const cases = [
+      ['UAT-01', 'Infrastruktur', 'Buka endpoint /api/health pada domain produksi Vercel.', 'Mengembalikan HTTP 200 dengan status "ok", mode "fullstack-postgres", dan database "connected".'],
+      ['UAT-02', 'Autentikasi', 'Login sebagai Admin Utama menggunakan Email & Kata Sandi produksi.', 'Berhasil masuk ke portal, tab Kelola Akses tampil, dan cookie sesi HttpOnly aktif.'],
+      ['UAT-03', 'Keamanan Akses', 'Coba daftar memakai email asing saat ALLOW_SELF_REGISTRATION=false.', 'Server menolak (HTTP 403) dengan pesan bahwa pendaftaran mandiri ditutup.'],
+      ['UAT-04', 'Kelola Akses', 'Admin mendaftarkan 1 akun ASN satuan (tanpa kata sandi awal) + NIP.', 'Akun tersimpan di Neon PostgreSQL dengan status "Aktif" & badge "Menunggu Aktivasi Sandi".'],
+      ['UAT-05', 'Kelola Akses', 'Admin melakukan pendaftaran massal 5 akun pegawai sekaligus.', 'Seluruh 5 baris valid tersimpan dan ringkasan hasil pendaftaran muncul akurat.'],
+      ['UAT-06', 'Aktivasi & NIP', 'ASN pra-daftar mengaktivasi kata sandi lewat tab Aktivasi lalu login ulang memakai NIP.', 'Aktivasi berhasil, login via NIP 18 digit berhasil, dan tab Kelola Akses tidak tampil (RBAC).'],
+      ['UAT-07', 'Keamanan RBAC', 'Akun Pengguna ASN mencoba mengakses /api/admin/users.', 'Server menolak akses dengan HTTP 403 Forbidden.'],
+      ['UAT-08', 'Keamanan Sesi', 'Admin menonaktifkan (Revoke) akun uji saat akun tersebut sedang aktif.', 'Sesi akun uji langsung terputus pada permintaan berikutnya dan login ulang ditolak.'],
+      ['UAT-09', 'Proteksi Super Admin', 'Coba menonaktifkan/menghapus akun Admin Utama.', 'Tombol terkunci ("Dilindungi Permanen") dan API menolak modifikasi Admin Utama (HTTP 403).'],
+      ['UAT-10', 'Setting Bobot', 'Admin mengubah bobot Sumbu Y tidak sama dengan 100% lalu memperbaikinya menjadi tepat 100%.', 'Tombol simpan menolak total != 100% dan berhasil menyimpan saat tepat 100% Y & 100% X.'],
+      ['UAT-11', 'Simulator 9-Box', 'Isi Simulator 4 Tahap (Mode Resmi & Estimasi) serta ubah Mode Nilai Dasar ↔ Pemetaan Spesifik.', 'Skor X/Y & posisi Kotak 1–9 terhitung akurat sesuai Kepka BKN 411/2025.'],
+      ['UAT-12', 'Asisten e-Kinerja', 'Gunakan Audit 1-Baris RHK, tambah kode bukti dukung, dan sinkronkan predikat ke Sumbu Y.', 'Audit mendeteksi kata kerja aktivitas, kode bukti terindeks, dan skor Y terproyeksi otomatis.'],
+      ['UAT-13', 'Asisten AI', 'Kirim 1 pertanyaan What-If pada panel Asisten Analisis AI Gemini.', 'AI menjawab terstruktur (Fakta Sumber vs Implikasi) tanpa halusinasi + JSON dapat disalin/diunduh.'],
+      ['UAT-14', 'Persistensi Cloud', 'Klik "Simpan ke Riwayat Akun", logout, lalu login ulang di perangkat/browser lain.', 'Riwayat tersimpan permanen di tab Riwayat dan dapat dimuat kembali ke Simulator.'],
+      ['UAT-15', 'Ekspor PDF A4', 'Klik "Unduh PDF" pada Simulator dan "Unduh PDF Daftar Akun" pada panel Admin.', 'File PDF A4 (Potret & Lanskap) terunduh rapi tanpa teks terpotong/tumpang tindih.'],
+      ['UAT-16', 'Bantuan & Suara', 'Buka menu Bantuan Terintegrasi & aktifkan Pembaca Panduan Berbasis Suara (TTS).', 'Flowchart, diagram RBAC, FAQ tampil jelas dan audio Bahasa Indonesia berjalan lancar.']
+    ];
+
+    const tbody = document.getElementById('uat-body');
+    cases.forEach(([id, mod, scen, exp]) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${id}</strong></td>
+        <td>${mod}</td>
+        <td>${scen}</td>
+        <td>${exp}</td>
+        <td>
+          <select class="uat-select" onchange="updateStats()">
+            <option value="">Belum Diuji</option>
+            <option value="LULUS">✔ LULUS</option>
+            <option value="GAGAL">✖ GAGAL</option>
+          </select>
+        </td>
+        <td><input class="uat-note" placeholder="Catatan..." /></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    function updateStats() {
+      const selects = Array.from(document.querySelectorAll('.uat-select'));
+      const pass = selects.filter(s => s.value === 'LULUS').length;
+      document.getElementById('pass-count').textContent = pass;
+      document.getElementById('total-count').textContent = selects.length;
+      document.getElementById('pass-pct').textContent = Math.round((pass / selects.length) * 100) + '%';
+    }
+    updateStats();
+  </script>
+</body>
+</html>

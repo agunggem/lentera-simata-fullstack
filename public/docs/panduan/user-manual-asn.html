@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Panduan Pengguna ASN — Lentera SIMATA v2.2.1</title>
+  <link rel="stylesheet" href="../assets/doc-styles.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-brand">Lentera SIMATA v2.2.1 · Buku Panduan Pengguna ASN (PNS &amp; PPPK)</div>
+    <div class="toolbar-actions">
+      <button class="btn btn-gold" onclick="window.print()">Cetak / Simpan PDF (A4)</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="doc-header">
+      <p class="doc-kicker">Buku Panduan Pengguna Resmi · Edisi Pegawai ASN / Staf OPD</p>
+      <h1 class="doc-title">Panduan Penggunaan Lentera SIMATA v2.2.1 bagi Pegawai ASN</h1>
+      <p class="doc-subtitle">Aktivasi Akun, Eksplorasi Panduan 9-Box Berbasis Suara, Simulasi Pemetaan Talenta, Asisten e-Kinerja 3 Fase, Asisten Analisis AI, dan Ekspor PDF A4</p>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-item"><span>Sasaran Pengguna</span><strong>Seluruh ASN (PNS &amp; PPPK) OPD</strong></div>
+      <div class="meta-item"><span>URL Aplikasi</span><strong>lentera-simata-fullstack.vercel.app</strong></div>
+      <div class="meta-item"><span>Perangkat Didukung</span><strong>Laptop/PC &amp; Ponsel (Responsif)</strong></div>
+      <div class="meta-item"><span>Acuan Regulasi</span><strong>Kepka BKN 411/2025 &amp; PerBKN 2/2026</strong></div>
+    </div>
+
+    <h2>1. Alur Kerja Ringkas Pengguna ASN</h2>
+    <figure class="figure">
+      <img src="../visual/flowchart-alur-kerja.svg" alt="Flowchart Alur Kerja Aplikasi Lentera SIMATA" />
+      <figcaption>Gambar 1. Flowchart lengkap alur penggunaan Lentera SIMATA mulai dari login hingga laporan PDF A4.</figcaption>
+    </figure>
+
+    <h2>2. Cara Aktivasi Akun &amp; Login (Desktop &amp; Ponsel)</h2>
+    <ol>
+      <li>Buka <code>https://lentera-simata-fullstack.vercel.app</code> melalui Chrome, Edge, atau Safari.</li>
+      <li><strong>Bagi pengguna baru yang email-nya baru didaftarkan Admin OPD:</strong> klik tab <strong>Daftar / Aktivasi Akun</strong> → masukkan alamat email terdaftar, NIP 18 digit (opsional), nama lengkap, unit kerja, serta buat kata sandi baru (minimal 8 karakter) → klik <strong>Daftar &amp; Masuk Portal</strong>.</li>
+      <li><strong>Untuk kunjungan berikutnya:</strong> pilih tab <strong>Masuk Akun</strong> → masukkan <strong>Email atau NIP</strong> dan kata sandi Anda.</li>
+    </ol>
+
+    <figure class="figure figure-mobile">
+      <img src="../screenshots/mobile-login.png" alt="Tampilan Login Lentera SIMATA versi Ponsel" />
+      <figcaption>Gambar 2. Tampilan Gerbang Masuk Lentera SIMATA pada layar ponsel (responsif).</figcaption>
+    </figure>
+
+    <div class="page-break"></div>
+
+    <h2>3. Memahami Matriks 9-Box &amp; Pembaca Panduan Suara</h2>
+    <p>Pada tab <strong>Panduan 9-Box</strong>, Anda dapat mempelajari pengertian <strong>Kotak 1 hingga Kotak 9</strong> beserta ambang batas skor (<code>&lt;60</code>, <code>60–&lt;80</code>, <code>≥80</code>), perbandingan bobot Sumbu Y dan Sumbu X, serta contoh profil studi kasus cepat. Tersedia pula fitur <strong>Pembaca Panduan Berbasis Suara</strong> agar Anda dapat mendengarkan ringkasan panduan secara audio langsung di browser.</p>
+
+    <figure class="figure">
+      <img src="../screenshots/desktop-panduan.png" alt="Tampilan Tab Panduan 9-Box Lentera SIMATA" />
+      <figcaption>Gambar 3. Halaman Panduan 9-Box interaktif dilengkapi contoh skenario dan pembaca suara.</figcaption>
+    </figure>
+
+    <h2>4. Menggunakan Simulator 4 Tahap, Modul v2.2.1 &amp; Asisten AI</h2>
+    <p>Klik menu <strong>Simulator &amp; Target</strong> lalu selesaikan 4 langkah terstruktur:</p>
+    <ol>
+      <li><strong>Tahap 1 (Profil &amp; Disiplin):</strong> Isi label simulasi, nama, status PNS/PPPK, kelompok jabatan, instansi, dan status disiplin PP No. 94/2021.</li>
+      <li><strong>Tahap 2 (Sumbu Y — Kinerja):</strong> Masukkan predikat SKP tahunan (60%), Penghargaan/Inovasi (15%), Penugasan Tim Strategis (15%), dan Umpan Balik 360° BerAKHLAK (10%).</li>
+      <li><strong>Tahap 3 (Sumbu X — Potensial):</strong> Pilih <em>Mode Resmi BKN</em> (jika sudah memiliki skor Asesmen/CACT) atau <em>Mode Estimasi Mandiri</em> (8 butir rubrik situasional), lalu lengkapi JP Diklat, Pengalaman Jabatan, Pendidikan Formal, dan Kesesuaian Bidang Ilmu.</li>
+      <li><strong>Tahap 4 (Ruang Kerja &amp; Target):</strong>
+        <ul>
+          <li>Amati posisi titik Anda pada <strong>Matriks 9-Box Langsung</strong> beserta <strong>Tingkat Keyakinan (Confidence Score)</strong>.</li>
+          <li>Aktifkan <strong>Skenario Target (What-If)</strong> untuk menyimulasikan jalur tercepat menuju Kotak 7, 8, atau 9 (<em>Talent Pool</em>).</li>
+          <li>Gunakan <strong>Modul v2.2.1</strong>: <em>Toggle Nilai Dasar vs Pemetaan Spesifik</em> (100/50), <em>Validasi Masa Berlaku 5 Tahun</em> (Tahun Pemadanan SIASN), <em>Profiling ProASN</em> (4 Pilar Literasi Digital skala 1–5 &amp; Radar Holland RIASEC), serta deteksi <em>Anomali SIASN</em>.</li>
+          <li>Gulir ke panel <strong>Asisten Analisis Manajemen Talenta (AI Gemini)</strong> untuk mengajukan pertanyaan <em>What-If</em> atau mencoba 3 Preset Kasus Uji beserta ekspor JSON PRD.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <figure class="figure">
+      <img src="../screenshots/desktop-simulator.png" alt="Tampilan Ruang Kerja Simulator 9-Box" />
+      <figcaption>Gambar 4. Ruang Kerja Hasil Simulator 9-Box, Skenario Target What-If, dan tombol Simpan/PDF.</figcaption>
+    </figure>
+
+    <figure class="figure figure-mobile">
+      <img src="../screenshots/mobile-simulator.png" alt="Tampilan Simulator 9-Box versi Ponsel" />
+      <figcaption>Gambar 5. Tampilan Simulator &amp; Target versi ponsel tanpa horizontal overflow.</figcaption>
+    </figure>
+
+    <div class="page-break"></div>
+
+    <h2>5. Asisten e-Kinerja 3 Fase (PermenPANRB 6/2022 &amp; PerBKN 2/2026)</h2>
+    <p>Klik menu <strong>Asisten e-Kinerja</strong> untuk menyiapkan kinerja periodik dan tahunan yang terhubung langsung ke Sumbu Y 9-Box:</p>
+    <ul>
+      <li><strong>Fase Pra-Tindakan:</strong> Cek kesiapan akun ASN Digital &amp; Pejabat Penilai, penyelarasan cascading, serta <strong>Audit 1-Baris RHK</strong> untuk mengubah kalimat aktivitas menjadi kalimat hasil (<em>outcome</em>).</li>
+      <li><strong>Fase Pelaksanaan:</strong> Rencana aksi &amp; milestone, log harian mode FWA/SRIKANDI, indeks bukti dukung terstandar (<code>YYYY-MM_KODE-RHK_Nama_vXX</code>) bebas duplikasi, dan kartu dialog pembinaan.</li>
+      <li><strong>Fase Pasca-Tindakan:</strong> Kalkulator realisasi &amp; deviasi, panduan pengajuan keberatan Pasal 12 (terkunci maksimal 1 kali pengajuan), checklist sinkronisasi MyASN/SIASN/AK JF/TPP, dan tombol <strong>Sinkronkan Predikat ke Sumbu Y 9-Box</strong>.</li>
+    </ul>
+
+    <figure class="figure">
+      <img src="../screenshots/desktop-ekinerja.png" alt="Tampilan Asisten e-Kinerja 3 Fase" />
+      <figcaption>Gambar 6. Ruang Kerja Asisten e-Kinerja 3 Fase yang tersinkronisasi dengan Sumbu Y Simulator.</figcaption>
+    </figure>
+
+    <h2>6. Menyimpan Riwayat Cloud &amp; Mencetak Laporan PDF A4</h2>
+    <ol>
+      <li>Klik <strong>Simpan ke Riwayat Akun</strong> di Ruang Kerja Simulator agar data tersimpan aman di database PostgreSQL (hanya dapat dilihat oleh akun Anda sendiri).</li>
+      <li>Buka tab <strong>Riwayat</strong> untuk melihat daftar arsip simulasi, memfilter berdasarkan zona (Kotak 7–9, 4–6, 1–3), memuat ulang ke Simulator, atau menghapus arsip lama.</li>
+      <li>Klik <strong>Unduh PDF</strong> untuk mendapatkan dokumen laporan vektor A4 lengkap berisi Matriks 9-Box, rincian indikator, IDP 70:20:10, Profiling ProASN, dan Lampiran e-Kinerja 5D–5F.</li>
+    </ol>
+
+    <figure class="figure">
+      <img src="../screenshots/desktop-riwayat.png" alt="Tampilan Tab Riwayat Simulasi 9-Box" />
+      <figcaption>Gambar 7. Tab Riwayat — Arsip privat tersimpan di database cloud dengan filter zona dan aksi Muat/PDF/Hapus.</figcaption>
+    </figure>
+
+    <div class="doc-footer">
+      <span>Buku Panduan Pengguna ASN · Lentera SIMATA v2.2.1</span>
+      <span>Halaman Cetak Resmi A4</span>
+    </div>
+  </main>
+</body>
+</html>

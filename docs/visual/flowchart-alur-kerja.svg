@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-labelledby="title desc">
+  <title id="title">Flowchart Alur Kerja Aplikasi Lentera SIMATA v2.2.1 Full-Stack</title>
+  <desc id="desc">Diagram alur kerja lengkap dari Gerbang Autentikasi Mandiri, Validasi Peran RBAC Admin dan ASN, Simulator 9-Box, Asisten e-Kinerja, Asisten Analisis AI, hingga Penyimpanan PostgreSQL dan Ekspor PDF A4.</desc>
+  <defs>
+    <style>
+      .bg { fill: #F8FAFC; }
+      .header-bg { fill: #0F2744; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #FFFFFF; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #EFE0B8; }
+      .lane-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F2744; letter-spacing: 0.4px; }
+      .box-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0F2744; }
+      .box-title-white { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+      .box-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #475569; }
+      .box-text-light { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #E2E8F0; }
+      .badge-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #8A6411; }
+      .edge-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #0F2744; }
+      .edge-deny { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; font-weight: 700; fill: #B91C1C; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; rx: 10; }
+      .card-navy { fill: #0F2744; stroke: #1F4A7D; stroke-width: 1.5; rx: 10; }
+      .card-gold { fill: #FDFBF4; stroke: #DFC684; stroke-width: 1.8; rx: 10; }
+      .card-emerald { fill: #ECFDF5; stroke: #6EE7B7; stroke-width: 1.8; rx: 10; }
+      .card-red { fill: #FEF2F2; stroke: #FCA5A5; stroke-width: 1.5; rx: 10; }
+      .lane { fill: #FFFFFF; stroke: #E2E8F0; stroke-width: 1.2; rx: 12; }
+      .arrow { stroke: #1F4A7D; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-gold { stroke: #B4861C; stroke-width: 2; fill: none; marker-end: url(#arrowhead-gold); }
+      .arrow-red { stroke: #DC2626; stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; marker-end: url(#arrowhead-red); }
+      .diamond { fill: #FDFBF4; stroke: #B4861C; stroke-width: 2; }
+    </style>
+    <marker id="arrowhead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#1F4A7D" />
+    </marker>
+    <marker id="arrowhead-gold" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#B4861C" />
+    </marker>
+    <marker id="arrowhead-red" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="#DC2626" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="820" class="bg" />
+
+  <!-- Top Institutional Banner -->
+  <rect x="0" y="0" width="1200" height="76" class="header-bg" />
+  <rect x="0" y="76" width="1200" height="4" fill="#B4861C" />
+  <text x="36" y="36" class="title">FLOWCHART ALUR KERJA APLIKASI LENTERA SIMATA v2.2.1 (FULL-STACK)</text>
+  <text x="36" y="58" class="subtitle">Portal Panduan &amp; Simulasi 9-Box Manajemen Talenta ASN · Kepka BKN No. 411/2025 · PermenPANRB No. 6/2022 &amp; No. 20/2025 · PerBKN No. 2/2026</text>
+
+  <!-- Stage 1 Band: Autentikasi & Otorisasi -->
+  <rect x="28" y="98" width="1144" height="168" class="lane" />
+  <rect x="28" y="98" width="1144" height="30" rx="12" fill="#F1F5F9" />
+  <text x="46" y="118" class="lane-title">TAHAP 1 — GERBANG AUTENTIKASI MANDIRI &amp; VALIDASI AKSES SERVER</text>
+
+  <!-- Node 1.1 -->
+  <rect x="48" y="144" width="210" height="102" class="card-navy" />
+  <text x="64" y="169" class="box-title-white">1. Akses Portal Web</text>
+  <text x="64" y="189" class="box-text-light">Pengguna membuka URL aplikasi</text>
+  <text x="64" y="206" class="box-text-light">lentera-simata-fullstack.vercel.app</text>
+  <text x="64" y="227" class="box-text-light">Cek sesi via GET /api/auth/me</text>
+
+  <!-- Arrow 1.1 -> 1.2 -->
+  <path d="M 258 195 L 302 195" class="arrow" />
+
+  <!-- Node 1.2 -->
+  <rect x="304" y="144" width="235" height="102" class="card" />
+  <text x="320" y="169" class="box-title">2. Masuk atau Aktivasi Akun</text>
+  <text x="320" y="189" class="box-text">• Login: Email / NIP + Kata Sandi</text>
+  <text x="320" y="206" class="box-text">• Aktivasi: Buat sandi pertama untuk</text>
+  <text x="320" y="222" class="box-text">  email yang telah didaftarkan Admin</text>
+
+  <!-- Arrow 1.2 -> Decision -->
+  <path d="M 539 195 L 584 195" class="arrow" />
+
+  <!-- Decision 1.3 -->
+  <polygon points="668,140 752,195 668,250 584,195" class="diamond" />
+  <text x="668" y="188" text-anchor="middle" class="box-title">Valid &amp;</text>
+  <text x="668" y="205" text-anchor="middle" class="box-title">Status Aktif?</text>
+
+  <!-- Denied Path -->
+  <path d="M 752 195 L 828 195" class="arrow-red" />
+  <text x="765" y="186" class="edge-deny">TIDAK</text>
+  <rect x="830" y="144" width="322" height="102" class="card-red" />
+  <text x="848" y="169" class="box-title" fill="#991B1B">Akses Ditolak (HTTP 401 / 403)</text>
+  <text x="848" y="189" class="box-text">• Sandi salah / belum aktivasi → diarahkan aktivasi</text>
+  <text x="848" y="206" class="box-text">• Email belum terdaftar (mode tertutup) → hubungi Admin</text>
+  <text x="848" y="223" class="box-text">• Status Nonaktif (revoked) → seluruh sesi diputus</text>
+
+  <!-- Stage 2 Band: Percabangan Peran & Ruang Kerja -->
+  <rect x="28" y="284" width="1144" height="330" class="lane" />
+  <rect x="28" y="284" width="1144" height="30" rx="12" fill="#F1F5F9" />
+  <text x="46" y="304" class="lane-title">TAHAP 2 — SESI AMAN (JWT HttpOnly COOKIE) &amp; PERCABANGAN PERAN (RBAC)</text>
+
+  <!-- Down arrow from Decision to Stage 2 -->
+  <path d="M 668 250 L 668 332" class="arrow-gold" />
+  <text x="678" y="274" class="edge-label">YA (Terbitkan JWT Cookie &amp; Simpan Sesi di PostgreSQL)</text>
+
+  <!-- Split to Admin Lane (Left) and ASN Lane (Right) -->
+  <path d="M 668 332 L 260 332 L 260 356" class="arrow-gold" />
+  <path d="M 668 332 L 845 332 L 845 356" class="arrow" />
+
+  <!-- Left Column: Jalur Administrator -->
+  <rect x="48" y="358" width="424" height="236" class="card-gold" />
+  <text x="66" y="384" class="badge-text">JALUR ADMINISTRATOR (ADMIN UTAMA / ADMIN OPD)</text>
+
+  <rect x="66" y="398" width="388" height="82" class="card" />
+  <text x="82" y="420" class="box-title">Panel Kelola Akses (/api/admin/users)</text>
+  <text x="82" y="438" class="box-text">• Daftarkan akun ASN satuan atau massal (hingga 20 akun/proses)</text>
+  <text x="82" y="454" class="box-text">• Edit NIP/Unit Kerja, Reset Sandi, Ubah Peran, Nonaktifkan Akses</text>
+  <text x="82" y="470" class="box-text">• Unduh PDF Daftar Akun (A4 Lanskap) · Admin Utama dilindungi permanen</text>
+
+  <rect x="66" y="494" width="388" height="82" class="card" />
+  <text x="82" y="516" class="box-title">Setting Visual Bobot SIMATA (/api/settings/weights)</text>
+  <text x="82" y="534" class="box-text">• Kustomisasi bobot Sumbu Y (Kinerja) &amp; Sumbu X (Potensial)</text>
+  <text x="82" y="550" class="box-text">• Validasi mutlak sisi klien &amp; server: Total Y = 100% dan Total X = 100%</text>
+  <text x="82" y="566" class="box-text">• Perubahan langsung berlaku bagi seluruh simulasi instansi</text>
+
+  <!-- Right Column: Jalur Pegawai ASN (juga dapat diakses Admin) -->
+  <rect x="498" y="358" width="654" height="236" class="card" />
+  <text x="516" y="384" class="badge-text" fill="#1F4A7D">JALUR PENGGUNA ASN (DAN ADMINISTRATOR)</text>
+
+  <!-- 2x2 Module Grid inside ASN Lane -->
+  <rect x="516" y="398" width="302" height="82" class="card" />
+  <text x="530" y="420" class="box-title">A. Panduan 9-Box &amp; Bantuan Suara</text>
+  <text x="530" y="438" class="box-text">• Definisi Kotak 1–9, ambang &lt;60 / 60–&lt;80 / ≥80</text>
+  <text x="530" y="454" class="box-text">• Pembaca Panduan Berbasis Suara (TTS id-ID)</text>
+  <text x="530" y="470" class="box-text">• Pusat Bantuan, Flowchart &amp; FAQ terintegrasi</text>
+
+  <rect x="834" y="398" width="302" height="82" class="card" />
+  <text x="848" y="420" class="box-title">B. Simulator 4 Tahap &amp; Target What-If</text>
+  <text x="848" y="438" class="box-text">• Mode Resmi BKN vs Estimasi Mandiri (8 Rubrik)</text>
+  <text x="848" y="454" class="box-text">• Toggle Nilai Dasar vs Pemetaan Spesifik (100/50)</text>
+  <text x="848" y="470" class="box-text">• Validasi 5 Thn, Literasi Digital 1–5 &amp; RIASEC</text>
+
+  <rect x="516" y="494" width="302" height="82" class="card" />
+  <text x="530" y="516" class="box-title">C. Asisten e-Kinerja 3 Fase</text>
+  <text x="530" y="534" class="box-text">• Pra: Audit 1-Baris RHK &amp; Cascading</text>
+  <text x="530" y="550" class="box-text">• Pelaksanaan: Log FWA/SRIKANDI &amp; Indeks Bukti</text>
+  <text x="530" y="566" class="box-text">• Pasca: Deviasi, Keberatan (1x), Sinkron Sumbu Y</text>
+
+  <rect x="834" y="494" width="302" height="82" class="card-emerald" />
+  <text x="848" y="516" class="box-title" fill="#065F46">D. Asisten Analisis AI Gemini (Opsional)</text>
+  <text x="848" y="534" class="box-text">• POST /api/talent-assistant (terautentikasi)</text>
+  <text x="848" y="550" class="box-text">• Fakta Sumber vs Implikasi What-If + JSON PRD</text>
+  <text x="848" y="566" class="box-text">• Anti-halusinasi &amp; Deteksi Anomali SIASN</text>
+
+  <!-- Stage 3 Band: Persistensi & Luaran -->
+  <rect x="28" y="632" width="1144" height="162" class="lane" />
+  <rect x="28" y="632" width="1144" height="30" rx="12" fill="#F1F5F9" />
+  <text x="46" y="652" class="lane-title">TAHAP 3 — PENYIMPANAN DATABASE CLOUD &amp; LUARAN LAPORAN RESMI</text>
+
+  <!-- Arrows from Stage 2 to Stage 3 -->
+  <path d="M 260 594 L 260 676" class="arrow-gold" />
+  <path d="M 668 594 L 668 676" class="arrow" />
+  <path d="M 985 594 L 985 676" class="arrow" />
+
+  <!-- Output Cards -->
+  <rect x="48" y="678" width="350" height="96" class="card-navy" />
+  <text x="66" y="702" class="box-title-white">Database Neon PostgreSQL / SQLite</text>
+  <text x="66" y="721" class="box-text-light">• Simpan Riwayat (/api/simulations) terisolasi owner_uid</text>
+  <text x="66" y="738" class="box-text-light">• Sinkronisasi draf otomatis lintas perangkat (/api/drafts)</text>
+  <text x="66" y="755" class="box-text-light">• Pencatatan bobot global &amp; allowlist akun resmi</text>
+
+  <path d="M 398 726 L 444 726" class="arrow" />
+
+  <rect x="446" y="678" width="332" height="96" class="card" />
+  <text x="464" y="702" class="box-title">Arsip Riwayat &amp; Pemantauan Tren</text>
+  <text x="464" y="721" class="box-text">• Bandingkan evaluasi antar triwulan / tahunan</text>
+  <text x="464" y="738" class="box-text">• Lacak progres Checklist MyASN / SIASN (0–7)</text>
+  <text x="464" y="755" class="box-text">• Muat ulang skenario ke Ruang Kerja kapan saja</text>
+
+  <path d="M 778 726 L 824 726" class="arrow" />
+
+  <rect x="826" y="678" width="326" height="96" class="card-gold" />
+  <text x="844" y="702" class="box-title">Pratinjau Cetak &amp; Ekspor PDF A4</text>
+  <text x="844" y="721" class="box-text">• Laporan Vektor A4 (Matriks 9-Box, IDP 70:20:10)</text>
+  <text x="844" y="738" class="box-text">• Lampiran e-Kinerja (5D–5F) &amp; Profiling ProASN</text>
+  <text x="844" y="755" class="box-text">• Ekspor JSON PRD &amp; PDF Daftar Akun Admin</text>
+</svg>

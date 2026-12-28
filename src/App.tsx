@@ -12,6 +12,7 @@ import { type EkinerjaPhase } from './components/EKinerjaAssistantWorkspaceSecti
 import { EKinerjaView } from './components/EKinerjaView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { GuideView } from './components/GuideView';
+import { HelpCenterView } from './components/HelpCenterView';
 import { HistoryView } from './components/HistoryView';
 import { PrintableReport } from './components/PrintableReport';
 import { PrintPreviewModal } from './components/PrintPreviewModal';
@@ -84,7 +85,7 @@ import {
   type V221TestCasePreset,
 } from './lib/talentAnalyticsV221';
 
-type ActiveTab = 'panduan' | 'simulator' | 'ekinerja' | 'riwayat' | 'admin';
+type ActiveTab = 'panduan' | 'simulator' | 'ekinerja' | 'riwayat' | 'bantuan' | 'admin';
 
 interface LocalDraftPayload {
   input: AsnSimulationInput;
@@ -237,6 +238,7 @@ function SimataAppContent() {
 
   // Standalone Full-Stack Auth & Access State
   const [user, setUser] = useState<AppUser | null>(null);
+  const [allowSelfRegistration, setAllowSelfRegistration] = useState<boolean>(true);
   const [authReady, setAuthReady] = useState<boolean>(false);
   const [isSigningIn, setIsSigningIn] = useState<boolean>(false);
   const [accessState, setAccessState] = useState<UserAccessState | null>(null);
@@ -537,6 +539,9 @@ function SimataAppContent() {
 
   const hydrateAuthorizedUser = useCallback(
     async (session: AuthSessionPayload) => {
+      if (typeof session.allowSelfRegistration === 'boolean') {
+        setAllowSelfRegistration(session.allowSelfRegistration);
+      }
       if (!session.authenticated || !session.user || !session.accessState) {
         resetSessionState();
         return;
@@ -1118,6 +1123,7 @@ function SimataAppContent() {
       <>
         <AccessGateView
           mode={gateMode}
+          allowSelfRegistration={allowSelfRegistration}
           userEmail={user?.email}
           userName={user?.displayName}
           errorMessage={accessError}
@@ -1145,6 +1151,7 @@ function SimataAppContent() {
     { id: 'simulator', label: 'Simulator & Target', mobileLabel: 'Simulator' },
     { id: 'ekinerja', label: 'Asisten e-Kinerja', mobileLabel: 'e-Kinerja' },
     { id: 'riwayat', label: 'Riwayat', mobileLabel: 'Riwayat' },
+    { id: 'bantuan', label: 'Bantuan', mobileLabel: 'Bantuan' },
     ...(isAdmin
       ? [
           {
@@ -1179,7 +1186,7 @@ function SimataAppContent() {
           {/* Zone 2: Clean Single-Line Nav Links */}
           <nav
             aria-label="Navigasi Utama"
-            className="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium"
+            className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium"
           >
             {navItems.map((item) => {
               const active = activeTab === item.id;
@@ -1249,7 +1256,7 @@ function SimataAppContent() {
         <nav
           aria-label="Navigasi Seluler"
           className={`lg:hidden border-t border-[#1A3B63] px-2 sm:px-4 py-1.5 grid gap-1 ${
-            navItems.length >= 5 ? 'grid-cols-5' : 'grid-cols-4'
+            navItems.length >= 6 ? 'grid-cols-6' : 'grid-cols-5'
           }`}
         >
           {navItems.map((item) => {
@@ -1392,6 +1399,8 @@ function SimataAppContent() {
             }}
           />
         )}
+
+        {activeTab === 'bantuan' && <HelpCenterView isAdmin={isAdmin} />}
 
         {activeTab === 'admin' && isAdmin && (
           <AdminAccessView

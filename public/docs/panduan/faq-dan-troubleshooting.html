@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ &amp; Pemecahan Masalah (Troubleshooting) — Lentera SIMATA v2.2.1</title>
+  <link rel="stylesheet" href="../assets/doc-styles.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-brand">Lentera SIMATA v2.2.1 · FAQ &amp; Pemecahan Masalah (Troubleshooting)</div>
+    <div class="toolbar-actions">
+      <button class="btn btn-gold" onclick="window.print()">Cetak / Simpan PDF (A4)</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="doc-header">
+      <p class="doc-kicker">Dokumentasi Dukungan Operasional · Help Desk OPD &amp; TI</p>
+      <h1 class="doc-title">FAQ &amp; Panduan Pemecahan Masalah (Troubleshooting)</h1>
+      <p class="doc-subtitle">Solusi cepat kendala autentikasi Email/NIP, izin akses OPD, pendaftaran massal peserta, Asisten AI, database cloud, dan setelan cetak PDF A4</p>
+    </header>
+
+    <h2>A. Autentikasi, Aktivasi Akun &amp; Login (Pengganti Login Google Lama)</h2>
+    <table>
+      <thead>
+        <tr><th style="width:32%;">Pertanyaan / Gejala Error</th><th style="width:28%;">Penyebab Utama</th><th style="width:40%;">Langkah Penyelesaian</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mengapa tidak ada tombol "Masuk dengan Google" lagi?</strong></td>
+          <td>Versi Full-Stack mandiri telah beralih dari Firebase sandbox AI Studio ke autentikasi mandiri (Email/NIP + Kata Sandi) berbasis JWT Cookie &amp; PostgreSQL agar 100% dikuasai instansi.</td>
+          <td>Gunakan alamat email yang didaftarkan Admin OPD atau NIP 18 digit beserta kata sandi Anda pada halaman gerbang masuk.</td>
+        </tr>
+        <tr>
+          <td><strong>Muncul pesan: "Akun Anda sudah didaftarkan oleh Administrator namun belum memiliki kata sandi."</strong></td>
+          <td>Admin OPD mendaftarkan email Anda tanpa mengisi kata sandi awal (status <em>Menunggu Aktivasi Sandi</em>).</td>
+          <td>Klik tab <strong>Daftar / Aktivasi Akun</strong> → ketik email persis seperti yang didaftarkan Admin → buat kata sandi baru minimal 8 karakter → klik <strong>Daftar &amp; Masuk Portal</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Muncul pesan: "Pendaftaran mandiri sedang ditutup." (HTTP 403)</strong></td>
+          <td>Instansi mengaktifkan mode portal tertutup (<code>ALLOW_SELF_REGISTRATION=false</code>) dan email Anda belum ada di daftar Admin.</td>
+          <td>Hubungi Admin OPD / BKD untuk mendaftarkan alamat email &amp; NIP Anda di menu <strong>Kelola Akses</strong> terlebih dahulu, lalu lakukan aktivasi sandi.</td>
+        </tr>
+        <tr>
+          <td><strong>Lupa kata sandi akun ASN atau Admin OPD</strong></td>
+          <td>Kata sandi disimpan dalam bentuk hash kriptografi <code>scrypt</code> satu arah sehingga tidak dapat dilihat ulang.</td>
+          <td>Minta Admin OPD atau Super Admin membuka tab <strong>Kelola Akses</strong> → klik tombol <strong>Sandi</strong> pada baris akun Anda → masukkan kata sandi sementara (min. 8 karakter). Setelah login, segera ganti sandi lewat ikon kunci (🔑) di pojok kanan atas.</td>
+        </tr>
+        <tr>
+          <td><strong>Login memakai NIP gagal padahal sudah terdaftar</strong></td>
+          <td>Kolom NIP pada profil akun belum diisi oleh Admin atau saat aktivasi, atau terdapat huruf/spasi salah.</td>
+          <td>Login sementara menggunakan alamat email Anda, atau minta Admin OPD klik <strong>Edit</strong> pada akun Anda di tab <strong>Kelola Akses</strong> untuk melengkapi NIP 18 digit angka tanpa huruf.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>B. Izin Akses OPD, Peran (RBAC) &amp; Pendaftaran Massal Peserta</h2>
+    <table>
+      <thead>
+        <tr><th style="width:32%;">Pertanyaan / Gejala Error</th><th style="width:28%;">Penyebab Utama</th><th style="width:40%;">Langkah Penyelesaian</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tab "Kelola Akses" tidak muncul di menu atas</strong></td>
+          <td>Peran akun Anda masih <em>Pengguna ASN</em> (<code>user</code>), bukan <em>Administrator</em> (<code>admin</code>).</td>
+          <td>Minta Super Admin / Admin instansi membuka <strong>Kelola Akses</strong> → klik tombol <strong>Jadikan Admin</strong> pada akun Anda → lalu segarkan halaman (F5).</td>
+        </tr>
+        <tr>
+          <td><strong>Pendaftaran massal melewati sebagian baris atau berhenti di 20 akun</strong></td>
+          <td>Batas aman per sekali proses adalah <strong>20 akun</strong>, dan baris dengan format email salah atau duplikat otomatis dilewati.</td>
+          <td>Gunakan format 1 baris per pegawai: <code>email@instansi.go.id, Nama Lengkap, Unit Kerja</code> (pisahkan dengan koma, titik koma, atau tab). Jika peserta lebih dari 20 orang, bagi per batch 20 baris lalu simpan bertahap.</td>
+        </tr>
+        <tr>
+          <td><strong>Pegawai yang sudah dinonaktifkan (Revoke) masih membuka tab aplikasi lama</strong></td>
+          <td>Tampilan browser lama masih tersimpan di memori tab sebelum klik aksi berikutnya.</td>
+          <td>Seluruh sesi di tabel <code>sessions</code> PostgreSQL langsung terhapus saat Admin klik <strong>Nonaktifkan</strong>. Begitu pegawai tersebut melakukan aksi apa pun atau refresh, server langsung menolak dengan HTTP 401/403.</td>
+        </tr>
+        <tr>
+          <td><strong>Tombol "Simpan Bobot" pada Setting Visual Bobot tidak bisa diklik</strong></td>
+          <td>Jumlah bobot Sumbu Y atau Sumbu X belum tepat <strong>100%</strong>.</td>
+          <td>Sesuaikan slider hingga indikator kedua sumbu berwarna hijau (<code>100% / 100%</code>), atau klik <strong>Reset Standar BKN</strong> untuk mengembalikan bobot resmi Kepka BKN 411/2025.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>C. Setelan Cetak &amp; Ekspor PDF A4 (Agar Tidak Terpotong)</h2>
+    <div class="callout callout-gold">
+      <strong>Perbedaan Dua Tombol Cetak di Aplikasi:</strong>
+      <ul style="margin:6px 0 0;">
+        <li><strong>Unduh PDF (Direkomendasikan):</strong> Menghasilkan berkas PDF Vektor A4 langsung melalui mesin <code>jsPDF</code> — tata letak, tabel, matriks 9-Box, dan margin dijamin rapi otomatis di semua browser &amp; ponsel.</li>
+        <li><strong>Cetak / PDF A4 (Pratinjau Cetak Browser):</strong> Membuka dialog pratinjau cetak dokumen A4 (dapat mengubah Mode Pemetaan sebelum mencetak lewat <code>Ctrl+P</code>).</li>
+      </ul>
+    </div>
+    <ul>
+      <li><strong>Jika warna latar belakang Navy/Emas hilang saat cetak via browser:</strong> Pada dialog Print Chrome/Edge, buka <em>More settings</em> → centang <strong>Background graphics</strong>.</li>
+      <li><strong>Jika margin terpotong atau muncul URL/tanggal browser di atas-bawah kertas:</strong> Pilih ukuran kertas <strong>A4</strong>, skala <strong>Default (100%)</strong>, Margins <strong>Default</strong>, dan hapus centang <strong>Headers and footers</strong>.</li>
+      <li><strong>Jika PDF Daftar Akun Admin terpotong ke kanan:</strong> Gunakan tombol resmi <strong>Unduh PDF Daftar Akun</strong> di tab <em>Kelola Akses</em> yang sudah otomatis diatur ke orientasi <strong>A4 Lanskap</strong>.</li>
+    </ul>
+
+    <h2>D. Kendala Server, Database Cloud (Vercel/Neon) &amp; Asisten AI</h2>
+    <table>
+      <thead>
+        <tr><th style="width:32%;">Gejala / Error</th><th style="width:28%;">Penyebab</th><th style="width:40%;">Solusi untuk Tim TI / Admin</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Error: "Konfigurasi database PostgreSQL belum valid..." (HTTP 503)</strong></td>
+          <td>Variabel <code>DATABASE_URL</code> / <code>POSTGRES_URL</code> belum terhubung ke Environment <em>Production</em> Vercel atau belum di-Redeploy.</td>
+          <td>Pastikan database Neon/Supabase terhubung di tab <em>Storage</em> Vercel, verifikasi <code>DATABASE_URL</code> muncul di <em>Environment Variables</em>, lalu lakukan <strong>Redeploy</strong> dan cek <code>/api/health</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Error Asisten AI: "Layanan Asisten AI belum dikonfigurasi" (HTTP 503)</strong></td>
+          <td>Variabel <code>GEMINI_API_KEY</code> belum diisi di Environment Variables Vercel / berkas <code>.env</code>.</td>
+          <td>Buat API key di Google AI Studio (<code>aistudio.google.com/apikey</code>), simpan pada variabel <code>GEMINI_API_KEY</code> (centang <em>Sensitive</em>), lalu Redeploy.</td>
+        </tr>
+        <tr>
+          <td><strong>Error HTTP 429: "Terlalu banyak permintaan dalam 1 menit"</strong></td>
+          <td>Pengaman <em>rate limiting</em> aktif (maks. 25 permintaan AI/menit atau 25 percobaan login/5 menit per IP).</td>
+          <td>Tunggu 1–5 menit lalu coba kembali. Jika satu kantor berbagi 1 IP publik besar, jadwalkan sesi bimtek secara bergelombang per OPD.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="doc-footer">
+      <span>FAQ &amp; Troubleshooting · Lentera SIMATA v2.2.1 Full-Stack</span>
+      <span>Endpoint Diagnostik Resmi: <code>/api/health</code></span>
+    </div>
+  </main>
+</body>
+</html>

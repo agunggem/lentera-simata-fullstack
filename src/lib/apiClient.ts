@@ -50,6 +50,7 @@ export interface UserAccessState {
 
 export interface AuthSessionPayload {
   authenticated: boolean;
+  allowSelfRegistration?: boolean;
   user: AppUser | null;
   accessState: UserAccessState | null;
 }
