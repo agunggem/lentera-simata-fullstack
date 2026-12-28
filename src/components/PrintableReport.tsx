@@ -68,17 +68,24 @@ export const PrintableReport: React.FC<PrintableReportProps> = ({
     >
       {/* Formal Document Header */}
       <div className="border-b-2 border-[#0F2744] pb-3 flex items-start justify-between gap-4">
-        <div>
-          <p className="text-[11px] font-semibold text-[#8A6411]">
-            LENTERA SIMATA · PORTAL PANDUAN &amp; SIMULASI 9-BOX MANAJEMEN TALENTA ASN
-          </p>
-          <h1 className="text-xl font-bold text-[#0F2744] mt-0.5">
-            Laporan Profil Talenta 9-Box &amp; Panduan Operasional e-Kinerja
-          </h1>
-          <p className="text-xs text-slate-600 mt-0.5">
-            Acuan: Kepka BKN No. 411/2025 · PermenPANRB No. 3/2020 &amp; No. 20/2025 · PermenPANRB
-            No. 6/2022 &amp; PerBKN No. 2/2026
-          </p>
+        <div className="flex items-start gap-3">
+          <img
+            src="/logo-raep-icon.png"
+            alt="Logo RAEP Applications"
+            className="w-12 h-12 rounded-lg object-cover shrink-0 border border-slate-300 bg-[#0A1322] mt-0.5"
+          />
+          <div>
+            <p className="text-[11px] font-semibold text-[#8A6411]">
+              LENTERA SIMATA · RAEP APPLICATIONS · PORTAL SIMULASI 9-BOX MANAJEMEN TALENTA ASN
+            </p>
+            <h1 className="text-xl font-bold text-[#0F2744] mt-0.5">
+              Laporan Profil Talenta 9-Box &amp; Panduan Operasional e-Kinerja
+            </h1>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Acuan: Kepka BKN No. 411/2025 · PermenPANRB No. 3/2020 &amp; No. 20/2025 · PermenPANRB
+              No. 6/2022 &amp; PerBKN No. 2/2026
+            </p>
+          </div>
         </div>
         <div className="text-right text-xs text-slate-600 shrink-0">
           <div className="font-semibold text-[#0F2744]">Tanggal Cetak</div>

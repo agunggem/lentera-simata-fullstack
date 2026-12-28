@@ -1174,13 +1174,25 @@ function SimataAppContent() {
       {/* Strict 3-Zone Institutional Top Bar */}
       <header className="no-print sticky top-0 z-30 bg-[#0F2744] text-white border-b border-[#1A3B63]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          {/* Zone 1: Single-line Brand Wordmark */}
+          {/* Zone 1: Brand Logo & Wordmark */}
           <button
             type="button"
             onClick={() => setActiveTab('panduan')}
-            className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer text-left"
           >
-            Lentera SIMATA
+            <img
+              src="/logo-raep-icon.png"
+              alt="Logo RAEP Applications"
+              className="w-9 h-9 rounded-lg object-cover ring-1 ring-[#EFE0B8]/35 bg-[#0A1322] shrink-0"
+            />
+            <span className="flex flex-col leading-tight">
+              <span className="font-display text-base sm:text-lg font-bold tracking-tight text-white">
+                Lentera SIMATA
+              </span>
+              <span className="text-[10px] font-medium tracking-wider uppercase text-[#EFE0B8]/90 hidden sm:block">
+                RAEP Applications
+              </span>
+            </span>
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
@@ -1442,9 +1454,17 @@ function SimataAppContent() {
       {/* Quiet Institutional Footer */}
       <footer className="no-print border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <div>
-            Lentera SIMATA · Panduan &amp; Simulasi 9-Box Manajemen Talenta ASN (Kepka BKN No.
-            411/2025 · PermenPANRB No. 3/2020 &amp; No. 20/2025)
+          <div className="inline-flex items-center gap-2.5">
+            <img
+              src="/logo-raep-icon.png"
+              alt="RAEP Applications"
+              className="w-6 h-6 rounded-md object-cover shrink-0"
+            />
+            <span>
+              <strong>RAEP Applications</strong> · Lentera SIMATA · Panduan &amp; Simulasi 9-Box
+              Manajemen Talenta ASN (Kepka BKN No. 411/2025 · PermenPANRB No. 3/2020 &amp; No.
+              20/2025)
+            </span>
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>

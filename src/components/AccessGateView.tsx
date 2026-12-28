@@ -155,8 +155,20 @@ export const AccessGateView: React.FC<AccessGateViewProps> = ({
       {/* Top Institutional Bar */}
       <header className="bg-[#0F2744] text-white border-b border-[#1A3B63]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap">
-            Lentera SIMATA
+          <div className="inline-flex items-center gap-2.5 whitespace-nowrap">
+            <img
+              src="/logo-raep-icon.png"
+              alt="Logo RAEP Applications"
+              className="w-9 h-9 rounded-lg object-cover ring-1 ring-[#EFE0B8]/35 bg-[#0A1322] shrink-0"
+            />
+            <div className="flex flex-col leading-tight">
+              <span className="font-display text-base sm:text-lg font-bold tracking-tight text-white">
+                Lentera SIMATA
+              </span>
+              <span className="text-[10px] font-medium tracking-wider uppercase text-[#EFE0B8]/90">
+                RAEP Applications
+              </span>
+            </div>
           </div>
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#EFE0B8]">
             <Lock className="w-3.5 h-3.5" />
@@ -186,17 +198,25 @@ export const AccessGateView: React.FC<AccessGateViewProps> = ({
 
             {mode === 'unauthenticated' && (
               <>
-                <div className="space-y-2">
-                  <p className="text-xs font-semibold text-[#8A6411]">
-                    Portal Panduan &amp; Simulasi 9-Box SIMATA BKN · Kepka BKN No. 411/2025
-                  </p>
-                  <h1 className="text-2xl sm:text-3xl font-bold text-[#0F2744] tracking-tight headline-balance">
-                    Masuk ke Portal Lentera SIMATA
-                  </h1>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Gunakan <strong>Email atau NIP</strong> beserta kata sandi Anda untuk mengakses
-                    Ruang Kerja Simulator 9-Box, Asisten e-Kinerja, dan Riwayat tersimpan.
-                  </p>
+                <div className="flex items-start gap-4">
+                  <img
+                    src="/logo-raep.png"
+                    alt="RAEP Applications — Production 2027"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-slate-200 shadow-xs shrink-0 bg-[#0A1322]"
+                  />
+                  <div className="space-y-1.5 min-w-0">
+                    <p className="text-xs font-semibold text-[#8A6411]">
+                      Portal Panduan &amp; Simulasi 9-Box SIMATA BKN · Kepka BKN No. 411/2025
+                    </p>
+                    <h1 className="text-xl sm:text-2xl font-bold text-[#0F2744] tracking-tight headline-balance">
+                      Masuk ke Portal Lentera SIMATA
+                    </h1>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Gunakan <strong>Email atau NIP</strong> beserta kata sandi Anda untuk
+                      mengakses Ruang Kerja Simulator 9-Box, Asisten e-Kinerja, dan Riwayat
+                      tersimpan.
+                    </p>
+                  </div>
                 </div>
 
                 {/* Auth Mode Switcher */}
@@ -684,10 +704,17 @@ export const AccessGateView: React.FC<AccessGateViewProps> = ({
       {/* Quiet Footer */}
       <footer className="border-t border-slate-200 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
-          <span>
-            Lentera SIMATA · Portal Panduan &amp; Simulasi 9-Box Manajemen Talenta ASN (Kepka BKN
-            No. 411/2025)
-          </span>
+          <div className="inline-flex items-center gap-2">
+            <img
+              src="/logo-raep-icon.png"
+              alt="RAEP Applications"
+              className="w-5 h-5 rounded object-cover shrink-0"
+            />
+            <span>
+              Lentera SIMATA · RAEP Applications · Portal Panduan &amp; Simulasi 9-Box Manajemen
+              Talenta ASN (Kepka BKN No. 411/2025)
+            </span>
+          </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 self-start sm:self-auto">
             <a
               href={HELP_DESK_URL}
