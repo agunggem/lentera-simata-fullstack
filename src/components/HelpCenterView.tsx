@@ -400,10 +400,11 @@ export const HelpCenterView: React.FC<HelpCenterViewProps> = ({ isAdmin }) => {
               <div>
                 <h2 className="text-base font-bold text-[#0F2744] flex items-center gap-2">
                   <Film className="w-4 h-4 text-[#B4861C]" />
-                  <span>Video Demo Penggunaan Aplikasi (.webm)</span>
+                  <span>Video Demo Bersuara (.webm · 02:20 HD)</span>
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Rekaman layar langkah demi langkah penggunaan fitur Lentera SIMATA Full-Stack.
+                  Rekaman layar langkah demi langkah lengkap dengan audio voice-over Bahasa
+                  Indonesia tersinkronisasi.
                 </p>
               </div>
               <a
