@@ -275,19 +275,62 @@ CREATE TABLE IF NOT EXISTS app_settings (
 );
 `;
 
-function resolvePostgresUrl(): string | null {
-  const candidates = [
-    process.env.DATABASE_URL_POOLED,
-    process.env.POSTGRES_URL,
-    process.env.DATABASE_URL,
+function stripSurroundingQuotes(raw: string): string {
+  const trimmed = raw.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+export function resolvePostgresUrl(env: NodeJS.ProcessEnv = process.env): string | null {
+  const exactKeys = [
+    'DATABASE_URL_POOLED',
+    'POSTGRES_URL',
+    'DATABASE_URL',
+    'POSTGRES_PRISMA_URL',
+    'DATABASE_URL_UNPOOLED',
+    'POSTGRES_URL_NON_POOLING',
   ];
-  for (const c of candidates) {
-    const trimmed = c?.trim();
-    if (trimmed && /^postgres(ql)?:\/\//i.test(trimmed)) {
-      return trimmed;
+
+  for (const key of exactKeys) {
+    const raw = env[key];
+    if (!raw) continue;
+    const cleaned = stripSurroundingQuotes(raw);
+    if (/^postgres(ql)?:\/\//i.test(cleaned)) {
+      return cleaned;
     }
   }
+
+  // Fallback: support Vercel Marketplace custom Connection Name prefixes
+  // (e.g., STORAGE_DATABASE_URL, STORAGE_POSTGRES_URL, NEON_DATABASE_URL, SUPABASE_POSTGRES_URL)
+  const prefixedKeys = Object.keys(env)
+    .filter((k) => /_(DATABASE_URL_POOLED|POSTGRES_URL|DATABASE_URL|POSTGRES_PRISMA_URL|DATABASE_URL_UNPOOLED|POSTGRES_URL_NON_POOLING)$/i.test(k))
+    .sort();
+
+  for (const key of prefixedKeys) {
+    const raw = env[key];
+    if (!raw) continue;
+    const cleaned = stripSurroundingQuotes(raw);
+    if (/^postgres(ql)?:\/\//i.test(cleaned)) {
+      return cleaned;
+    }
+  }
+
   return null;
+}
+
+function listDbEnvDiagnostics(env: NodeJS.ProcessEnv = process.env): string {
+  const related = Object.keys(env)
+    .filter((k) => /(DATABASE|POSTGRES|SUPABASE|NEON|STORAGE)/i.test(k))
+    .sort();
+  if (related.length === 0) {
+    return 'Tidak ada variabel DATABASE/POSTGRES yang terdeteksi pada deployment ini.';
+  }
+  return `Variabel terkait yang terdeteksi: ${related.join(', ')} (pastikan nilainya berupa URI postgresql://...).`;
 }
 
 function shouldUsePgSsl(connectionString: string): boolean | { rejectUnauthorized: false } {
@@ -474,7 +517,7 @@ function createSqliteDatabase(customPath?: string): AppDatabase {
         initPromise = (async () => {
           if (process.env.VERCEL === '1' && dbPath !== ':memory:') {
             throw new Error(
-              'Konfigurasi database PostgreSQL (DATABASE_URL atau POSTGRES_URL) belum diatur pada Environment Variables Vercel. Hubungkan Supabase atau Neon Postgres di dashboard Vercel lalu redeploy.',
+              `Konfigurasi database PostgreSQL (DATABASE_URL atau POSTGRES_URL) belum valid pada Environment Variables Vercel. ${listDbEnvDiagnostics()}`,
             );
           }
           if (dbPath !== ':memory:') {

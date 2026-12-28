@@ -4,7 +4,19 @@ import test from 'node:test';
 import { DEFAULT_SIMULATION_INPUT } from '../src/lib/simataEngine.ts';
 import { DEFAULT_SIMATA_WEIGHTS } from '../src/lib/talentAnalyticsV221.ts';
 import { createApp } from './app.ts';
-import { convertPlaceholdersToPg, createDatabase } from './db.ts';
+import { convertPlaceholdersToPg, createDatabase, resolvePostgresUrl } from './db.ts';
+
+test('resolvePostgresUrl supports quoted URLs and Vercel prefixed Marketplace env vars', () => {
+  assert.equal(
+    resolvePostgresUrl({ DATABASE_URL: '"postgresql://u:p@host:5432/db"' }),
+    'postgresql://u:p@host:5432/db',
+  );
+  assert.equal(
+    resolvePostgresUrl({ STORAGE_POSTGRES_URL: 'postgres://u:p@host:6543/postgres' }),
+    'postgres://u:p@host:6543/postgres',
+  );
+  assert.equal(resolvePostgresUrl({ DATABASE_URL: 'https://abc.supabase.co' }), null);
+});
 
 test('convertPlaceholdersToPg converts ? placeholders to $1..$n safely', () => {
   assert.equal(
